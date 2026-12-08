@@ -51,7 +51,14 @@ export const site = {
   endereco: 'Rua Felipe Schmidt, 390, Ed. Florêncio Costa, Sala 1309, Centro, Florianópolis/SC, CEP 88010-001',
   // EXEMPLO: o número real e as redes sociais são enviados pelo Eliton (ver 09).
   whatsapp: '5548900000000',
-  redes: [] as Array<{ rotulo: string; url: string }>,
+  // Perfis a confirmar com a diretoria: @atasc.sc e @sintagri aparecem no Agricolino; @fenatabrasil veio do site da FENATA.
+  redes: [
+    { rotulo: 'ATASC', url: 'https://instagram.com/atasc.sc' },
+    { rotulo: 'SINTAGRI', url: 'https://instagram.com/sintagri' },
+    { rotulo: 'FENATA', url: 'https://instagram.com/fenatabrasil' },
+  ] as Array<{ rotulo: string; url: string }>,
+  // Destino do botão "Filie-se": vira o formulário próprio quando o painel estiver no ar.
+  filiacao: 'https://sweb.diretasistemas.com.br/prosindweb/index.php?sind=1660',
   // Portal do associado no Proind (PF e PJ usam a mesma entrada).
   proindPF: 'https://sweb.diretasistemas.com.br/prosindweb/index.php?sind=1660',
   proindPJ: 'https://sweb.diretasistemas.com.br/prosindweb/index.php?sind=1660',

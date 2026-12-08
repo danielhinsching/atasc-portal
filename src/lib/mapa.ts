@@ -30,6 +30,20 @@ export function pontosDeEscolas(escolas: Escola[]): PontoMapa[] {
 
 export const temLocalizacao = (p: PontoMapa): p is PontoMapa & { lat: number; lng: number } => p.lat !== null && p.lng !== null
 
+// ATASC, SINTAGRI e CONEA dividem o mesmo prédio em Florianópolis: no mapa viram um ponto só, com um card comum.
 export function pontosDeSedes(): PontoMapa[] {
-  return sedes.map((s) => ({ id: `sede-${s.id}`, titulo: s.nome, subtitulo: s.endereco, lat: s.lat, lng: s.lng, contato: [s.telefone, s.email].filter(Boolean).join(' · ') || undefined, destaque: true, foto: s.fachada }))
+  const predio = sedes.filter((s) => ['atasc', 'sintagri', 'conea'].includes(s.id))
+  const outras = sedes.filter((s) => !predio.includes(s))
+  const base = predio[0]
+  const grupo: PontoMapa[] = base ? [{
+    id: 'sede-florianopolis',
+    titulo: 'ATASC · SINTAGRI · CONEA',
+    subtitulo: `Sede em Florianópolis: ${base.endereco}`,
+    lat: base.lat,
+    lng: base.lng,
+    contato: [base.telefone, base.email].filter(Boolean).join(' · ') || undefined,
+    destaque: true,
+    foto: base.fachada,
+  }] : []
+  return [...grupo, ...outras.map((s) => ({ id: `sede-${s.id}`, titulo: s.nome, subtitulo: s.endereco, lat: s.lat, lng: s.lng, contato: [s.telefone, s.email].filter(Boolean).join(' · ') || undefined, destaque: true, foto: s.fachada }))]
 }

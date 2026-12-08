@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AcessoAssociado from '../components/AcessoAssociado.vue'
+import CarrosselManual from '../components/CarrosselManual.vue'
 import CardEvento from '../components/CardEvento.vue'
 import CardNoticia from '../components/CardNoticia.vue'
 import EstadoVazio from '../components/EstadoVazio.vue'
@@ -9,7 +10,8 @@ import SecaoTitulo from '../components/SecaoTitulo.vue'
 import { listarEventosFuturos, listarNoticias, listarNucleos, ultimaEdicao } from '../data'
 import { pontosDeNucleos, pontosDeSedes } from '../lib/mapa'
 import { cardsEntidades, livroConea } from '../data/entidades'
-import { atalhosEco, bannersLaterais, instagramFenata, manchetesCfta, noticiasFenata } from '../data/fenata'
+import { atalhosEco, bannersLaterais, manchetesCfta, noticiasFenata } from '../data/fenata'
+import { site } from '../config/site'
 
 const fmtData = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR')
 
@@ -22,47 +24,44 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
 
 <template>
   <div class="mx-auto max-w-[1200px] space-y-10 px-5 py-6">
-    <section data-bloco="agricolino" aria-label="Leituras em destaque">
-      <div class="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:gap-4">
-        <RouterLink v-if="edicao" :to="`/agricolino/${edicao.id}`" data-card="agricolino" class="group flex flex-col overflow-hidden rounded-card bg-white shadow-card transition hover:-translate-y-0.5">
-          <img :src="edicao.capa" :alt="`Capa: ${edicao.titulo}`" class="aspect-[16/9] w-full object-cover object-top sm:aspect-[2/1]" />
-          <div class="flex flex-1 flex-col px-3 py-2 sm:px-4 sm:py-3">
-            <p class="text-[10px] font-bold uppercase text-primaria sm:text-[11px]">Agricolino · mais recente</p>
-            <p class="mt-0.5 line-clamp-2 font-titulo text-[13px] font-bold leading-snug sm:text-sm">{{ edicao.titulo }}</p>
-            <span class="mt-auto pt-1 text-[11px] font-bold uppercase text-primaria">Ler agora →</span>
-          </div>
-        </RouterLink>
-        <div v-else class="col-span-1"><EstadoVazio mensagem="Nenhuma edição publicada." /></div>
-        <RouterLink to="/livro-conea" data-banner="livro-conea" class="group flex flex-col overflow-hidden rounded-card bg-white shadow-card transition hover:-translate-y-0.5">
-          <img :src="livroConea.capa" :alt="`Capa: ${livroConea.titulo}`" class="aspect-[16/9] w-full object-cover object-top sm:aspect-[2/1]" />
-          <div class="flex flex-1 flex-col px-3 py-2 sm:px-4 sm:py-3">
-            <p class="text-[11px] font-bold uppercase text-primaria">Livro digital</p>
-            <p class="mt-0.5 line-clamp-2 font-titulo text-[13px] font-bold leading-snug sm:text-sm">{{ livroConea.titulo }}</p>
-            <span class="mt-auto pt-1 text-[11px] font-bold uppercase text-primaria">Ler o livro →</span>
-          </div>
-        </RouterLink>
-      </div>
-      <p class="mx-auto mt-2 max-w-3xl text-right text-xs sm:text-sm"><RouterLink to="/agricolino" class="font-semibold text-primaria hover:underline">Ver todas as edições do Agricolino</RouterLink></p>
-    </section>
-
     <div data-bloco="destaque" class="grid gap-5 lg:grid-cols-[2fr_1fr]">
       <HeroDestaque v-if="destaques.length" :itens="destaques" />
       <EstadoVazio v-else mensagem="Nenhum destaque no momento." />
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-        <a v-for="b in bannersLaterais" :key="b.href" :href="b.href" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-card shadow-card">
-          <img :src="b.src" :alt="b.alt" class="size-full object-cover" loading="lazy" />
-        </a>
+        <CarrosselManual rotulo="Leituras: Agricolino e Livro do CONEA" :total="edicao ? 2 : 1" data-carrossel="leituras">
+          <RouterLink v-if="edicao" :to="`/agricolino/${edicao.id}`" data-card="agricolino" class="flex aspect-[1.83] w-full shrink-0 snap-center items-center gap-4 bg-gradient-to-br from-primaria to-escura p-4 text-white">
+            <img :src="edicao.capa" :alt="`Capa: ${edicao.titulo}`" class="h-full w-auto rounded shadow-lg" />
+            <span class="min-w-0"><span class="block text-[11px] font-bold uppercase text-destaque">Agricolino · mais recente</span><span class="mt-1 line-clamp-3 block font-titulo text-base font-bold leading-snug">{{ edicao.titulo }}</span><span class="mt-2 block text-xs font-bold uppercase">Ler agora →</span></span>
+          </RouterLink>
+          <RouterLink to="/livro-conea" data-banner="livro-conea" class="flex aspect-[1.83] w-full shrink-0 snap-center items-center gap-4 bg-gradient-to-br from-[#1f7a8c] to-[#0b3c49] p-4 text-white">
+            <img :src="livroConea.capa" :alt="`Capa: ${livroConea.titulo}`" class="h-full w-auto rounded shadow-lg" />
+            <span class="min-w-0"><span class="block text-[11px] font-bold uppercase text-destaque">Livro digital</span><span class="mt-1 line-clamp-3 block font-titulo text-base font-bold leading-snug">{{ livroConea.titulo }}</span><span class="mt-2 block text-xs font-bold uppercase">Ler o livro →</span></span>
+          </RouterLink>
+        </CarrosselManual>
+        <CarrosselManual rotulo="Emprego Agrícola e TaShop" :total="bannersLaterais.length" data-carrossel="oportunidades">
+          <a v-for="b in bannersLaterais" :key="b.href" :href="b.href" target="_blank" rel="noopener noreferrer" class="block aspect-[1.83] w-full shrink-0 snap-center">
+            <img :src="b.src" :alt="b.alt" class="size-full object-cover" loading="lazy" />
+          </a>
+        </CarrosselManual>
       </div>
     </div>
 
     <section data-bloco="acesso" class="rounded-card bg-gradient-to-br from-primaria to-escura p-6 text-white shadow-card md:p-10">
-      <h2 class="font-titulo text-2xl font-bold">Fortaleça sua profissão</h2>
-      <p class="mb-5 mt-1 max-w-xl text-white/85">Associe-se à ATASC ou acesse a sua área no Proind.</p>
-      <AcessoAssociado variante="header" />
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="font-titulo text-3xl font-extrabold md:text-4xl">Filie-se à ATASC</h2>
+          <p class="mt-2 max-w-xl text-lg text-white/90">Fortaleça sua profissão: representação, cursos, eventos e vantagens para o técnico agrícola catarinense.</p>
+        </div>
+        <a :href="site.filiacao" data-cta="filie-se" class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-destaque px-10 py-3 font-titulo text-base font-extrabold uppercase tracking-wide text-escura shadow-lg hover:brightness-95">Quero me filiar</a>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-white/20 pt-4 text-sm text-white/85">
+        <span>Já é associado?</span>
+        <AcessoAssociado variante="pequeno" />
+      </div>
     </section>
 
     <section data-bloco="entidades" aria-label="Entidades do movimento">
-      <div class="grid gap-5 sm:grid-cols-3">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <a v-for="c in cardsEntidades" :key="c.id" :href="c.href" target="_blank" rel="noopener noreferrer" :data-entidade="c.id"
           class="relative overflow-hidden rounded-card p-6 text-white shadow-card transition hover:-translate-y-0.5" :style="{ background: `linear-gradient(135deg, ${c.de}, ${c.ate})` }">
           <span class="absolute -bottom-3 -right-1 text-7xl opacity-20" aria-hidden="true">{{ c.icone }}</span>
@@ -85,7 +84,7 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
     </section>
 
     <section data-bloco="atalhos" aria-label="Atalhos">
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-5 sm:grid-cols-3">
         <a v-for="c in atalhosEco" :key="c.id" :href="c.href" target="_blank" rel="noopener noreferrer" :data-card="c.id"
           class="relative overflow-hidden rounded-card p-6 text-white shadow-card transition hover:-translate-y-0.5" :style="{ background: `linear-gradient(135deg, ${c.de}, ${c.ate})` }">
           <span class="absolute -bottom-3 -right-1 text-7xl opacity-20" aria-hidden="true">{{ c.icone }}</span>
@@ -97,7 +96,7 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
 
     <section data-bloco="fenata" class="grid gap-8 lg:grid-cols-[2fr_1fr]">
       <div>
-        <SecaoTitulo titulo="Últimas da FENATA" to="/noticias-fenata" rotulo-link="Ver todas as notícias" />
+        <SecaoTitulo titulo="Notícias nacionais" to="/noticias-fenata" rotulo-link="Ver todas as notícias" />
         <ul class="space-y-4">
           <li v-for="n in noticiasFenata" :key="n.slug" class="flex gap-4 rounded-card bg-white p-4 shadow-card">
             <img :src="n.capa" alt="" referrerpolicy="no-referrer" class="h-24 w-36 shrink-0 rounded object-cover" loading="lazy" />
@@ -113,11 +112,9 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
       <aside class="space-y-6">
         <div data-widget="instagram" class="rounded-card bg-white p-5 shadow-card">
           <p class="mb-3 font-titulo text-sm font-bold uppercase text-texto">Instagram</p>
-          <div class="flex items-center gap-3">
-            <img :src="instagramFenata.logo" alt="FENATA" class="size-12 rounded-full border border-linha object-contain" loading="lazy" />
-            <div><strong class="block text-sm">{{ instagramFenata.nome }}</strong><span class="text-xs text-suave">{{ instagramFenata.legenda }}</span></div>
-          </div>
-          <a :href="instagramFenata.href" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primaria font-titulo text-xs font-bold uppercase text-white hover:bg-escura">Seguir</a>
+          <ul class="space-y-2">
+            <li v-for="r in site.redes" :key="r.url"><a :href="r.url" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center justify-between rounded-full bg-primaria px-5 font-titulo text-xs font-bold uppercase text-white hover:bg-escura"><span>{{ r.rotulo }}</span><span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
         <div data-widget="cfta" class="rounded-card bg-white p-5 shadow-card">
           <p class="mb-3 font-titulo text-sm font-bold uppercase text-texto">Direto do CFTA</p>
@@ -126,6 +123,19 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
           </ul>
         </div>
       </aside>
+    </section>
+
+    <section data-bloco="rede" aria-label="Núcleos e escolas" class="grid gap-5 sm:grid-cols-2">
+      <RouterLink to="/nucleos" data-banner="nucleos" class="relative overflow-hidden rounded-card bg-gradient-to-br from-primaria to-escura p-6 text-white shadow-card transition hover:-translate-y-0.5">
+        <span class="absolute -bottom-3 -right-1 text-7xl opacity-20" aria-hidden="true">📍</span>
+        <p class="font-titulo text-xl font-extrabold">Núcleos regionais</p>
+        <p class="text-sm text-white/90">Encontre o núcleo da ATASC mais perto de você.</p>
+      </RouterLink>
+      <RouterLink to="/escolas" data-banner="escolas" class="relative overflow-hidden rounded-card bg-gradient-to-br from-[#1f7a8c] to-[#0b3c49] p-6 text-white shadow-card transition hover:-translate-y-0.5">
+        <span class="absolute -bottom-3 -right-1 text-7xl opacity-20" aria-hidden="true">🎓</span>
+        <p class="font-titulo text-xl font-extrabold">Escolas de ensino agrícola</p>
+        <p class="text-sm text-white/90">Conheça as escolas que formam técnicos agrícolas em SC.</p>
+      </RouterLink>
     </section>
 
     <section data-bloco="mapa">

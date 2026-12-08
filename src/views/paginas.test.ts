@@ -18,11 +18,11 @@ async function abrir(caminho: string, online = true) {
 describe('páginas de conteúdo', () => {
   it('/escolas mostra escolas, a sede e links externos com noopener', async () => {
     const w = await abrir('/escolas')
-    expect(w.text()).toContain('Sede da ATASC')
+    expect(w.text()).toContain('ATASC · SINTAGRI · CONEA')
     expect(w.text()).toContain('IFC Campus Araquari')
     expect(w.text()).toContain('Sede da Unitagri')
     expect(w.text()).toContain('EPAGRI')
-    const ext = w.findAll('a[href^="http"]').filter((a) => /CONEA|UNITAGRI|SINTAGRI/.test(a.text()))
+    const ext = w.findAll('a[href^="http"]').filter((a) => /CONEA|UNITAGRI|SINTAGRI/.test(a.text()) && !a.attributes('href')!.includes('instagram.com'))
     expect(ext).toHaveLength(3)
     ext.forEach((a) => expect(a.attributes('rel')).toContain('noopener'))
   })

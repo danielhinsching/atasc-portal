@@ -8,8 +8,8 @@ export interface ManchetesCfta { titulo: string; href: string }
 const BASE = 'https://atargs.fenata.com.br/noticia.php?slug='
 
 export const bannersLaterais: BannerLateral[] = [
-  { href: 'https://tashop.com.br/', src: '/home/fenata-banner-tashop.jpg', alt: 'TaShop, a loja do técnico agrícola' },
   { href: 'https://empregoagricola.com.br/', src: '/home/fenata-banner-emprego.jpg', alt: 'Emprego Agrícola, vagas para técnicos agrícolas' },
+  { href: 'https://tashop.com.br/', src: '/home/fenata-banner-tashop.jpg', alt: 'TaShop, a loja do técnico agrícola' },
 ]
 
 // Os 4 cards da grade (iguais à ATARGS). Ícones em emoji para não depender de biblioteca de ícones.
@@ -17,7 +17,6 @@ export const atalhosEco: AtalhoEco[] = [
   { id: 'tashop', titulo: 'TaShop', subtitulo: 'Loja do Técnico Agrícola', href: 'https://tashop.com.br/', icone: '🛒', de: '#f39c12', ate: '#d35400' },
   { id: 'honorarios', titulo: 'Tabela de Honorários', subtitulo: 'Referência Profissional', href: 'https://honorarios.fenata.com.br/', icone: '💼', de: '#3498db', ate: '#2980b9' },
   { id: 'ebooks', titulo: 'Biblioteca Digital', subtitulo: 'Baixar E-books', href: 'https://ebooks.fenata.com.br/', icone: '📖', de: '#1abc9c', ate: '#16a085' },
-  { id: 'cfta', titulo: 'Site do CFTA', subtitulo: 'Conselho Federal', href: 'https://cfta.org.br/', icone: '🏛️', de: '#2c3e50', ate: '#1a252f' },
 ]
 
 export const noticiasFenata: NoticiaFenata[] = [

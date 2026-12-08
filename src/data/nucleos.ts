@@ -16,7 +16,7 @@ const linhas: Linha[] = [
   ['Concórdia', 'Dirceu Rigo', -27.234, -52.027],
   ['Criciúma', 'Gabriel do Nascimento', -28.677, -49.37],
   ['Descanso', 'Marcioner Ricardo Marchioretto', -26.826, -53.502],
-  ['Florianópolis', 'Edson Carlos de Quadra', -27.595, -48.548],
+  ['Florianópolis', 'Edson Carlos de Quadra', -27.6136, -48.6366], // o núcleo funciona em São José (ata de 08/12/2026); ponto no centro do município
   ['Ipumirim', 'Sidi Libano', -27.077, -52.134],
   ['Itajaí', 'Jurandyr Largura', -26.908, -48.662],
   ['Itapiranga', 'Laudir Rafael Bressler', -27.169, -53.717],
