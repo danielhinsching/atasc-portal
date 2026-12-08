@@ -6,6 +6,31 @@ const CAPA = '/exemplo/capa.svg'
 const ENCONTRO = 'Auditório do Bebber Hotel, Rua Marechal Deodoro, 495, Centro, Campos Novos/SC'
 
 export const eventos: Evento[] = [
+  // EVENTOS DE TESTE (08/12/2026): servem só para conferir a vitrine de "Próximos eventos". Troque pelos eventos reais.
+  {
+    slug: 'teste-reuniao-diretoria-janeiro',
+    titulo: 'Reunião da Diretoria (evento de teste)',
+    inicio: '2027-01-19', local: 'Sede, Rua Felipe Schmidt, 390, Centro, Florianópolis/SC',
+    resumo: 'Evento de teste para visualização da agenda. Reunião ordinária da diretoria da ATASC.', capa: CAPA, midias: [],
+  },
+  {
+    slug: 'teste-encontro-liderancas-fevereiro',
+    titulo: 'Encontro Estadual de Lideranças (evento de teste)',
+    inicio: '2027-02-12', fim: '2027-02-13', local: ENCONTRO,
+    resumo: 'Evento de teste para visualização da agenda, com dois dias de duração e local fora da capital.', capa: CAPA, midias: [],
+  },
+  {
+    slug: 'teste-curso-receituario-marco',
+    titulo: 'Curso de Receituário Agronômico (evento de teste)',
+    inicio: '2027-03-05', local: 'Auditório do IFC, Camboriú/SC',
+    resumo: 'Evento de teste para visualização da agenda, com link de inscrição.', capa: CAPA, midias: [], link: 'https://www.tecnicoagricolasc.com.br/',
+  },
+  {
+    slug: 'teste-jetasc-xv-abril',
+    titulo: 'JETASC XV (evento de teste)',
+    inicio: '2027-04-23', fim: '2027-04-24', local: 'ASTEL, Itacorubi, Florianópolis/SC',
+    resumo: 'Evento de teste para visualização da agenda. Jornada Estadual dos Técnicos Agrícolas de Santa Catarina.', capa: CAPA, midias: [],
+  },
   {
     slug: 'x-conea-xiii-eneasc-vii-cetasc',
     titulo: 'X CONEA, XIII ENEASC e VII CETASC',

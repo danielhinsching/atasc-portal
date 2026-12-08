@@ -54,11 +54,11 @@ export const site = {
   celular: '(48) 99108-8042',
   // Perfis enviados pela diretoria em 08/12/2026.
   redes: [
-    { rotulo: 'Instagram da ATASC', tipo: 'instagram', url: 'https://www.instagram.com/atasc.sc' },
+    { rotulo: 'Instagram da ATASC', tipo: 'instagram', url: 'https://www.instagram.com/atasc.sc', header: true },
     { rotulo: 'Instagram do SINTAGRI', tipo: 'instagram', url: 'https://www.instagram.com/sintagri' },
-    { rotulo: 'Facebook do SINTAGRI/ATASC', tipo: 'facebook', url: 'https://www.facebook.com/Sintagriatasc/' },
+    { rotulo: 'Facebook do SINTAGRI/ATASC', tipo: 'facebook', url: 'https://www.facebook.com/Sintagriatasc/', header: true },
     { rotulo: 'LinkedIn da ATASC', tipo: 'linkedin', url: 'https://www.linkedin.com/in/associação-dos-técnicos-agrícolas-santa-catarina-87918b379' },
-  ] as Array<{ rotulo: string; tipo: 'instagram' | 'facebook' | 'linkedin'; url: string }>,
+  ] as Array<{ rotulo: string; tipo: 'instagram' | 'facebook' | 'linkedin'; url: string; header?: boolean }>,
   // Destino do botão "Filie-se": formulário próprio (ainda em pré-visualização).
   filiacao: '/filie-se',
   // Portal do associado no Proind (PF e PJ usam a mesma entrada).

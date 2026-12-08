@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { site } from '../config/site'
 
-withDefaults(defineProps<{ tamanho?: 'normal' | 'pequeno' }>(), { tamanho: 'normal' })
+const props = withDefaults(defineProps<{ tamanho?: 'normal' | 'pequeno'; somenteHeader?: boolean }>(), { tamanho: 'normal', somenteHeader: false })
+const redes = site.redes.filter((r) => !props.somenteHeader || r.header)
 </script>
 
 <template>
   <ul class="flex items-center gap-1" aria-label="Redes sociais" data-redes>
-    <li v-for="r in site.redes" :key="r.url">
+    <li v-for="r in redes" :key="r.url">
       <a :href="r.url" target="_blank" rel="noopener noreferrer" :aria-label="r.rotulo" :title="r.rotulo"
         class="flex items-center justify-center rounded-full text-white/90 hover:bg-white/15 hover:text-white" :class="tamanho === 'pequeno' ? 'size-9' : 'size-10'">
         <svg v-if="r.tipo === 'instagram'" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" /></svg>

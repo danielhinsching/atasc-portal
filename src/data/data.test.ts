@@ -18,7 +18,7 @@ describe('dados importados do site atual', () => {
     expect(listarEventosFuturos(new Date('2030-01-01'))).toEqual([])
   })
   it('última edição do Agricolino é a mais recente', () => {
-    expect(ultimaEdicao()?.mes).toBe('2026-10')
+    expect(ultimaEdicao()?.mes).toBe('2026-11')
     const ms = listarAgricolinos().map((a) => a.mes)
     expect(ms).toEqual([...ms].sort().reverse())
   })
