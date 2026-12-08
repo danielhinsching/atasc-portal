@@ -22,16 +22,14 @@ onBeforeUnmount(() => cancelAnimationFrame(quadro))
 </script>
 
 <template>
-  <div class="relative overflow-hidden rounded-card shadow-card" role="region" aria-roledescription="carrossel" :aria-label="rotulo">
+  <div class="overflow-hidden rounded-card bg-white shadow-card" role="region" aria-roledescription="carrossel" :aria-label="rotulo">
     <div ref="trilho" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" @scroll.passive="aoRolar">
       <slot />
     </div>
-    <template v-if="total > 1">
-      <button type="button" class="absolute left-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-base text-white hover:bg-black/65 disabled:opacity-0" aria-label="Anterior" :disabled="atual <= 0" @click="ir(atual - 1)">‹</button>
-      <button type="button" class="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-base text-white hover:bg-black/65 disabled:opacity-0" aria-label="Próximo" :disabled="atual >= total - 1" @click="ir(atual + 1)">›</button>
-      <div class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 justify-center gap-1.5 rounded-full bg-black/35 px-2 py-1">
-        <span v-for="i in total" :key="i" class="pointer-events-auto size-2 rounded-full" :class="i - 1 === atual ? 'bg-white' : 'bg-white/50'" />
-      </div>
-    </template>
+    <div v-if="total > 1" class="flex items-center justify-center gap-3 py-1.5">
+      <button type="button" class="flex size-7 items-center justify-center rounded-full text-lg leading-none text-primaria hover:bg-primaria/10 disabled:opacity-30" aria-label="Anterior" :disabled="atual <= 0" @click="ir(atual - 1)">‹</button>
+      <span class="flex gap-1.5"><button v-for="i in total" :key="i" type="button" class="size-2 rounded-full" :class="i - 1 === atual ? 'bg-primaria' : 'bg-linha'" :aria-label="`Ir para o item ${i}`" :aria-current="i - 1 === atual" @click="ir(i - 1)" /></span>
+      <button type="button" class="flex size-7 items-center justify-center rounded-full text-lg leading-none text-primaria hover:bg-primaria/10 disabled:opacity-30" aria-label="Próximo" :disabled="atual >= total - 1" @click="ir(atual + 1)">›</button>
+    </div>
   </div>
 </template>

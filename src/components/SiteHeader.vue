@@ -17,7 +17,6 @@ watch(() => route?.fullPath, () => menu.fechar())
     <div class="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-5">
       <RouterLink to="/" class="flex items-center gap-2 font-titulo text-2xl font-extrabold" aria-label="ATASC, página inicial">
         <img src="/logo-atasc.png" alt="" width="44" height="34" class="h-9 w-auto rounded bg-white p-0.5" />
-        <span class="hidden sm:inline xl:hidden 2xl:inline">ATASC</span>
       </RouterLink>
 
       <nav class="hidden items-center gap-1 xl:flex" aria-label="Principal">
