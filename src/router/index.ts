@@ -12,6 +12,7 @@ import EntidadeView from '../views/EntidadeView.vue'
 import EscolasView from '../views/EscolasView.vue'
 import EventoView from '../views/EventoView.vue'
 import EventosView from '../views/EventosView.vue'
+import FiliacaoView from '../views/FiliacaoView.vue'
 import HomeView from '../views/HomeView.vue'
 import LinksUteisView from '../views/LinksUteisView.vue'
 import NoticiaView from '../views/NoticiaView.vue'
@@ -38,6 +39,7 @@ export const routes = [
   { path: '/livro-conea', component: LivroConeaView },
   { path: '/agricolino', component: AgricolinoListaView },
   { path: '/agricolino/:id', component: AgricolinoView },
+  { path: '/filie-se', component: FiliacaoView },
   { path: '/contato', component: ContatoView },
   { path: '/:pathMatch(.*)*', component: NaoEncontradoView },
 ]

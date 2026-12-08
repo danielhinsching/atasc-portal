@@ -72,7 +72,7 @@ describe('Notícias da FENATA', () => {
 })
 
 describe('Início: carrosséis e filiação', () => {
-  it('tem dois carrosséis manuais (leituras e oportunidades), sem timer', async () => {
+  it('tem dois carrosséis (leituras e oportunidades) que passam sozinhos', async () => {
     vi.resetModules()
     const spy = vi.spyOn(globalThis, 'setInterval')
     const { default: Home } = await import('./HomeView.vue')
@@ -80,13 +80,15 @@ describe('Início: carrosséis e filiação', () => {
     expect(w.find('[data-carrossel="leituras"] [data-card="agricolino"]').exists()).toBe(true)
     expect(w.find('[data-carrossel="leituras"] [data-banner="livro-conea"]').attributes('href')).toBe('/livro-conea')
     expect(w.findAll('[data-carrossel="oportunidades"] a').map((a) => a.attributes('href'))).toEqual(['https://empregoagricola.com.br/', 'https://tashop.com.br/'])
-    expect(spy).not.toHaveBeenCalled()
+    expect(spy).toHaveBeenCalledTimes(2)
+    w.unmount()
     spy.mockRestore()
   })
   it('destaca o Filie-se e traz os banners de núcleos e escolas', async () => {
     const { default: Home } = await import('./HomeView.vue')
     const w = mount(Home, opts)
     expect(w.find('[data-cta="filie-se"]').text()).toContain('filiar')
+    expect(w.find('[data-cta="filie-se"]').attributes('href')).toBe('/filie-se')
     expect(w.find('[data-banner="nucleos"]').attributes('href')).toBe('/nucleos')
     expect(w.find('[data-banner="escolas"]').attributes('href')).toBe('/escolas')
   })

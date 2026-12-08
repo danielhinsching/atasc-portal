@@ -56,7 +56,7 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
           <h2 class="font-titulo text-3xl font-extrabold md:text-4xl">Filie-se à ATASC</h2>
           <p class="mt-2 max-w-xl text-lg text-white/90">Fortaleça sua profissão: representação, cursos, eventos e vantagens para o técnico agrícola catarinense.</p>
         </div>
-        <a :href="site.filiacao" data-cta="filie-se" class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-destaque px-10 py-3 font-titulo text-base font-extrabold uppercase tracking-wide text-escura shadow-lg hover:brightness-95">Quero me filiar</a>
+        <RouterLink :to="site.filiacao" data-cta="filie-se" class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-destaque px-10 py-3 font-titulo text-base font-extrabold uppercase tracking-wide text-escura shadow-lg hover:brightness-95">Quero me filiar</RouterLink>
       </div>
       <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-white/20 pt-4 text-sm text-white/85">
         <span>Já é associado?</span>

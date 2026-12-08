@@ -59,8 +59,8 @@ export const site = {
     { rotulo: 'Facebook do SINTAGRI/ATASC', tipo: 'facebook', url: 'https://www.facebook.com/Sintagriatasc/' },
     { rotulo: 'LinkedIn da ATASC', tipo: 'linkedin', url: 'https://www.linkedin.com/in/associação-dos-técnicos-agrícolas-santa-catarina-87918b379' },
   ] as Array<{ rotulo: string; tipo: 'instagram' | 'facebook' | 'linkedin'; url: string }>,
-  // Destino do botão "Filie-se": vira o formulário próprio quando o painel estiver no ar.
-  filiacao: 'https://sweb.diretasistemas.com.br/prosindweb/index.php?sind=1660',
+  // Destino do botão "Filie-se": formulário próprio (ainda em pré-visualização).
+  filiacao: '/filie-se',
   // Portal do associado no Proind (PF e PJ usam a mesma entrada).
   proindPF: 'https://sweb.diretasistemas.com.br/prosindweb/index.php?sind=1660',
   proindPJ: 'https://sweb.diretasistemas.com.br/prosindweb/index.php?sind=1660',
