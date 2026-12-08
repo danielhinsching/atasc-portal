@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { menuPrincipal, site } from '../config/site'
+import { menuPrincipal } from '../config/site'
 import { useMenu } from '../stores/menu'
 import AcessoAssociado from './AcessoAssociado.vue'
 import BotaoInstalar from './BotaoInstalar.vue'
+import RedesSociais from './RedesSociais.vue'
 
 const menu = useMenu()
 const route = useRoute()
@@ -32,12 +33,7 @@ watch(() => route?.fullPath, () => menu.fechar())
       </nav>
 
       <div class="ml-auto flex items-center gap-2 xl:ml-0">
-        <details class="group relative" data-redes>
-          <summary class="flex min-h-11 cursor-pointer list-none items-center rounded border border-white/60 px-3 font-titulo text-xs font-bold uppercase [&::-webkit-details-marker]:hidden" aria-label="Redes sociais">Redes</summary>
-          <ul class="absolute right-0 top-full z-50 mt-1 min-w-48 rounded-md bg-escura p-1 shadow-lg">
-            <li v-for="r in site.redes" :key="r.url"><a :href="r.url" target="_blank" rel="noopener noreferrer" class="block rounded px-3 py-2.5 text-sm text-white/90 hover:bg-white/10 hover:text-white">Instagram {{ r.rotulo }}</a></li>
-          </ul>
-        </details>
+        <RedesSociais tamanho="pequeno" />
         <div class="hidden xl:block"><AcessoAssociado variante="pequeno" /></div>
         <button type="button" class="min-h-11 rounded border border-white/60 px-4 font-titulo text-xs font-bold uppercase xl:hidden" :aria-expanded="menu.aberto" aria-controls="menu-movel" @click="menu.alternar()">
           {{ menu.aberto ? 'Fechar' : 'Menu' }}

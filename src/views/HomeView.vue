@@ -10,7 +10,7 @@ import SecaoTitulo from '../components/SecaoTitulo.vue'
 import { listarEventosFuturos, listarNoticias, listarNucleos, ultimaEdicao } from '../data'
 import { pontosDeNucleos, pontosDeSedes } from '../lib/mapa'
 import { cardsEntidades, livroConea } from '../data/entidades'
-import { atalhosEco, bannersLaterais, manchetesCfta, noticiasFenata } from '../data/fenata'
+import { atalhosEco, bannersLaterais, instagramFenata, manchetesCfta, noticiasFenata } from '../data/fenata'
 import { site } from '../config/site'
 
 const fmtData = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR')
@@ -19,6 +19,10 @@ const noticias = listarNoticias(3)
 const eventos = listarEventosFuturos(new Date()).slice(0, 3)
 const edicao = ultimaEdicao()
 const pontosNucleos = [...pontosDeSedes(), ...pontosDeNucleos(listarNucleos())]
+const perfisInstagram = [
+  ...site.redes.filter((r) => r.tipo === 'instagram').map((r) => ({ rotulo: r.rotulo.replace(/^Instagram d[ao] /, ''), url: r.url })),
+  { rotulo: 'FENATA', url: instagramFenata.href },
+]
 const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
 </script>
 
@@ -113,7 +117,7 @@ const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
         <div data-widget="instagram" class="rounded-card bg-white p-5 shadow-card">
           <p class="mb-3 font-titulo text-sm font-bold uppercase text-texto">Instagram</p>
           <ul class="space-y-2">
-            <li v-for="r in site.redes" :key="r.url"><a :href="r.url" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center justify-between rounded-full bg-primaria px-5 font-titulo text-xs font-bold uppercase text-white hover:bg-escura"><span>{{ r.rotulo }}</span><span aria-hidden="true">→</span></a></li>
+            <li v-for="r in perfisInstagram" :key="r.url"><a :href="r.url" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center justify-between rounded-full bg-primaria px-5 font-titulo text-xs font-bold uppercase text-white hover:bg-escura"><span>{{ r.rotulo }}</span><span aria-hidden="true">→</span></a></li>
           </ul>
         </div>
         <div data-widget="cfta" class="rounded-card bg-white p-5 shadow-card">

@@ -52,7 +52,7 @@ describe('Início: referência ATARGS', () => {
   it('mostra os Instagram da ATASC, SINTAGRI e FENATA e Direto do CFTA', async () => {
     const { default: Home } = await import('./HomeView.vue')
     const w = mount(Home, opts)
-    expect(w.findAll('[data-widget="instagram"] a').map((a) => a.attributes('href'))).toEqual(['https://instagram.com/atasc.sc', 'https://instagram.com/sintagri', 'https://instagram.com/fenatabrasil'])
+    expect(w.findAll('[data-widget="instagram"] a').map((a) => a.attributes('href'))).toEqual(['https://www.instagram.com/atasc.sc', 'https://www.instagram.com/sintagri', 'https://instagram.com/fenatabrasil'])
     expect(w.findAll('[data-widget="cfta"] li').length).toBe(8)
   })
 })

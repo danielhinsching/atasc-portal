@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RedesSociais from './RedesSociais.vue'
 import { site } from '../config/site'
 import BotaoInstalar from './BotaoInstalar.vue'
 </script>
@@ -23,12 +24,10 @@ import BotaoInstalar from './BotaoInstalar.vue'
         <h2 class="mb-3 font-titulo text-base font-bold uppercase text-white">Fale conosco</h2>
         <address class="space-y-1 text-sm not-italic">
           <p><a :href="`mailto:${site.email}`" class="hover:text-white">{{ site.email }}</a></p>
-          <p>{{ site.telefone }}</p>
+          <p>{{ site.telefone }} · WhatsApp {{ site.celular }}</p>
           <p>{{ site.endereco }}</p>
         </address>
-        <ul v-if="site.redes.length" class="mt-3 flex gap-3 text-sm">
-          <li v-for="r in site.redes" :key="r.url"><a :href="r.url" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ r.rotulo }}</a></li>
-        </ul>
+        <RedesSociais class="mt-3" />
       </div>
     </div>
     <p class="border-t border-white/10 py-4 text-center text-xs">© {{ new Date().getFullYear() }} {{ site.nome }}. Todos os direitos reservados.</p>
