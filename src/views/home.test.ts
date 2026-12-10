@@ -22,14 +22,29 @@ describe('Início', () => {
     expect(w.text()).toContain('Nenhum destaque no momento.')
     vi.doUnmock('../data')
   })
-  it('o destaque não usa timer de rotação automática', () => {
-    const spy = vi.spyOn(globalThis, 'setInterval')
-    mount(HeroDestaque, { ...opts, props: { itens: [
-      { slug: 'a', titulo: 'A', resumo: 'x', corpo: '', publicadoEm: '2026-01-01T00:00:00Z' },
-      { slug: 'b', titulo: 'B', resumo: 'y', corpo: '', publicadoEm: '2026-01-02T00:00:00Z' },
-    ] } })
-    expect(spy).not.toHaveBeenCalled()
-    spy.mockRestore()
+  it('o destaque é um carrossel só de notícias, com setas, que passa sozinho e pausa ao apontar', async () => {
+    vi.useFakeTimers()
+    const itens = [1, 2, 3].map((n) => ({ slug: `n${n}`, titulo: `N${n}`, resumo: 'x', corpo: '', publicadoEm: '2026-01-0' + n + 'T00:00:00Z' }))
+    const w = mount(HeroDestaque, { ...opts, props: { itens } })
+    expect(w.findAll('article').length).toBe(3)
+    expect(w.text()).not.toContain('Evento')
+    expect(w.find('[aria-label="Próxima notícia"]').exists()).toBe(true)
+    expect(w.find('[aria-label="Notícia anterior"]').exists()).toBe(true)
+    await w.find('[aria-label="Próxima notícia"]').trigger('click')
+    expect(w.findAll('[aria-current="true"]').length).toBe(1)
+    expect(w.find('[aria-label="Ir para a notícia 2"]').attributes('aria-current')).toBe('true')
+    await w.find('[aria-label="Notícia anterior"]').trigger('click')
+    await w.find('[aria-label="Notícia anterior"]').trigger('click') // dá a volta até a última
+    expect(w.find('[aria-label="Ir para a notícia 3"]').attributes('aria-current')).toBe('true')
+    await w.trigger('mouseenter'); vi.advanceTimersByTime(20000)
+    expect(w.find('[aria-label="Ir para a notícia 3"]').attributes('aria-current')).toBe('true') // pausado
+    await w.trigger('mouseleave'); vi.advanceTimersByTime(6100); await w.vm.$nextTick()
+    expect(w.find('[aria-label="Ir para a notícia 1"]').attributes('aria-current')).toBe('true') // passou sozinho e voltou ao início
+    w.unmount(); vi.useRealTimers()
+  })
+  it('um único destaque não mostra setas', () => {
+    const w = mount(HeroDestaque, { ...opts, props: { itens: [{ slug: 'a', titulo: 'A', resumo: 'x', corpo: '', publicadoEm: '2026-01-01T00:00:00Z' }] } })
+    expect(w.find('[aria-label="Próxima notícia"]').exists()).toBe(false)
   })
 })
 
@@ -72,7 +87,7 @@ describe('Notícias da FENATA', () => {
 })
 
 describe('Início: carrosséis e filiação', () => {
-  it('tem dois carrosséis (leituras e oportunidades) que passam sozinhos', async () => {
+  it('tem o destaque e os dois carrosséis laterais (leituras e oportunidades), todos passando sozinhos', async () => {
     vi.resetModules()
     const spy = vi.spyOn(globalThis, 'setInterval')
     const { default: Home } = await import('./HomeView.vue')
@@ -80,7 +95,7 @@ describe('Início: carrosséis e filiação', () => {
     expect(w.find('[data-carrossel="leituras"] [data-card="agricolino"]').exists()).toBe(true)
     expect(w.find('[data-carrossel="leituras"] [data-banner="livro-conea"]').attributes('href')).toBe('/livro-conea')
     expect(w.findAll('[data-carrossel="oportunidades"] a').map((a) => a.attributes('href'))).toEqual(['https://empregoagricola.com.br/', 'https://tashop.com.br/'])
-    expect(spy).toHaveBeenCalledTimes(2)
+    expect(spy).toHaveBeenCalledTimes(3)
     w.unmount()
     spy.mockRestore()
   })

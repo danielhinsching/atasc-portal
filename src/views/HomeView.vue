@@ -23,7 +23,7 @@ const perfisInstagram = [
   ...site.redes.filter((r) => r.tipo === 'instagram').map((r) => ({ rotulo: r.rotulo.replace(/^Instagram d[ao] /, ''), url: r.url })),
   { rotulo: 'FENATA', url: instagramFenata.href },
 ]
-const destaques = [...eventos.slice(0, 1), ...noticias.slice(0, 2)]
+const destaques = listarNoticias(5)
 </script>
 
 <template>
