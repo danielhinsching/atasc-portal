@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Curso de Crédito Rural">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#266e1e"/><stop offset="1" stop-color="#123d0e"/></linearGradient>
+<pattern id="l" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="46" height="46" fill="none"/><rect y="20" width="46" height="6" fill="#fff" fill-opacity=".05"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#g)"/><rect width="1200" height="630" fill="url(#l)"/>
+<circle cx="930" cy="310" r="260" fill="#fff" fill-opacity=".07"/>
+<g font-family="Montserrat, 'Segoe UI', Arial, sans-serif" fill="#fff">
+<rect x="70" y="70" width="115" height="46" rx="23" fill="#f2b705"/><text x="90" y="102" font-size="22" font-weight="800" fill="#123d0e" letter-spacing="1">CURSO</text>
+<text x="70" y="210" font-size="54" font-weight="800">Curso de Crédito</text><text x="70" y="278" font-size="54" font-weight="800">Rural</text><text x="70" y="366" font-size="28" fill="#dcebd2">2015</text><text x="70" y="406" font-size="28" fill="#dcebd2">Campos Novos/SC</text>
+<text x="70" y="585" font-size="26" font-weight="700" fill="#fff" fill-opacity=".85">ATASC · Técnicos Agrícolas de Santa Catarina</text></g>
+<ellipse cx="900" cy="420" rx="115" ry="34" fill="#f2b705" stroke="#123d0e" stroke-width="6"/><ellipse cx="970" cy="382" rx="115" ry="34" fill="#f2b705" stroke="#123d0e" stroke-width="6"/><ellipse cx="900" cy="344" rx="115" ry="34" fill="#f2b705" stroke="#123d0e" stroke-width="6"/><ellipse cx="970" cy="306" rx="115" ry="34" fill="#f2b705" stroke="#123d0e" stroke-width="6"/><path d="M930 190c-60 0-85 40-85 75 55 0 85-28 85-75zM940 205c0-50 38-78 88-78 0 42-32 78-88 78z" fill="#ffffff"/><path d="M938 290V190" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+</svg>

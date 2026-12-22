@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Curso de Receituário Agronômico">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#266e1e"/><stop offset="1" stop-color="#123d0e"/></linearGradient>
+<pattern id="l" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="46" height="46" fill="none"/><rect y="20" width="46" height="6" fill="#fff" fill-opacity=".05"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#g)"/><rect width="1200" height="630" fill="url(#l)"/>
+<circle cx="930" cy="310" r="260" fill="#fff" fill-opacity=".07"/>
+<g font-family="Montserrat, 'Segoe UI', Arial, sans-serif" fill="#fff">
+<rect x="70" y="70" width="130" height="46" rx="23" fill="#f2b705"/><text x="90" y="102" font-size="22" font-weight="800" fill="#123d0e" letter-spacing="1">EVENTO</text>
+<text x="70" y="210" font-size="54" font-weight="800">Curso de</text><text x="70" y="278" font-size="54" font-weight="800">Receituário</text><text x="70" y="346" font-size="54" font-weight="800">Agronômico</text><text x="70" y="434" font-size="28" fill="#dcebd2">5 de março de 2027</text><text x="70" y="474" font-size="28" fill="#dcebd2">IFC Camboriú/SC</text>
+<text x="70" y="585" font-size="26" font-weight="700" fill="#fff" fill-opacity=".85">ATASC · Técnicos Agrícolas de Santa Catarina</text></g>
+<rect x="760" y="140" width="330" height="220" rx="20" fill="#ffffff"/><rect x="790" y="170" width="150" height="14" rx="7" fill="#266e1e" fill-opacity=".4"/><rect x="790" y="200" width="220" height="14" rx="7" fill="#266e1e" fill-opacity=".4"/><path d="M925 460v-90" stroke="#f2b705" stroke-width="10" stroke-linecap="round"/><path d="M925 410c-70 0-95-45-95-80 60 0 95 30 95 80zM925 395c0-55 40-85 95-85 0 45-35 85-95 85z" fill="#f2b705"/>
+</svg>

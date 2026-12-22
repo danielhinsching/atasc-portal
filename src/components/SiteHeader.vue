@@ -16,7 +16,7 @@ watch(() => route?.fullPath, () => menu.fechar())
   <header class="sticky top-0 z-40 bg-primaria text-white shadow-[0_4px_10px_rgba(0,0,0,.15)]" style="height: var(--altura-cabecalho)">
     <div class="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-5">
       <RouterLink to="/" class="flex shrink-0 items-center gap-2 font-titulo text-2xl font-extrabold" aria-label="ATASC, página inicial">
-        <img src="/logo-atasc.png" alt="" width="52" height="40" class="h-10 w-auto shrink-0 rounded bg-white object-contain p-0.5" />
+        <img src="/logo-atasc.svg" alt="" width="52" height="40" class="h-10 w-auto shrink-0 rounded bg-white object-contain p-0.5" />
       </RouterLink>
 
       <nav class="hidden items-center gap-1 xl:flex" aria-label="Principal">
