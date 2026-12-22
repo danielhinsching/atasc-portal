@@ -3,9 +3,10 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import EstadoVazio from '../components/EstadoVazio.vue'
 import LeitorRevista from '../components/LeitorRevista.vue'
-import { buscarAgricolino } from '../data'
+import { useConteudo } from '../composables/conteudo'
 
 const route = useRoute()
+const { buscarAgricolino } = useConteudo()
 const edicao = computed(() => buscarAgricolino(String(route.params.id)))
 </script>
 

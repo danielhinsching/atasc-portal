@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import EstadoVazio from '../components/EstadoVazio.vue'
-import { buscarNoticia } from '../data'
+import { useConteudo } from '../composables/conteudo'
 import { formatarData } from '../lib/formatar'
 
 const route = useRoute()
+const { buscarNoticia } = useConteudo()
 const noticia = computed(() => buscarNoticia(String(route.params.slug)))
 </script>
 

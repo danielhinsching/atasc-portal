@@ -2,12 +2,13 @@
 import { computed } from 'vue'
 import EstadoVazio from '../components/EstadoVazio.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarAgricolinos } from '../data'
+import { useConteudo } from '../composables/conteudo'
 
-const edicoes = listarAgricolinos()
+const { listarAgricolinos } = useConteudo()
+const edicoes = computed(() => listarAgricolinos())
 const porAno = computed(() => {
-  const m = new Map<string, typeof edicoes>()
-  for (const e of edicoes) m.set(e.mes.slice(0, 4), [...(m.get(e.mes.slice(0, 4)) ?? []), e])
+  const m = new Map<string, ReturnType<typeof listarAgricolinos>>()
+  for (const e of edicoes.value) m.set(e.mes.slice(0, 4), [...(m.get(e.mes.slice(0, 4)) ?? []), e])
   return [...m.entries()]
 })
 </script>

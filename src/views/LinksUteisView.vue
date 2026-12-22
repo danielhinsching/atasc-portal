@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarLinks } from '../data'
+import { useConteudo } from '../composables/conteudo'
 
+const { listarLinks } = useConteudo()
 const grupos = computed(() => {
   const m = new Map<string, ReturnType<typeof listarLinks>>()
   for (const l of listarLinks()) m.set(l.categoria, [...(m.get(l.categoria) ?? []), l])

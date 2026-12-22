@@ -4,11 +4,13 @@ import CardEvento from '../components/CardEvento.vue'
 import EstadoVazio from '../components/EstadoVazio.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
 import { site } from '../config/site'
-import { listarEventos, listarEventosFuturos } from '../data'
+import { useConteudo } from '../composables/conteudo'
+import { computed } from 'vue'
 
+const { listarEventos, listarEventosFuturos } = useConteudo()
 const hoje = new Date()
-const futuros = listarEventosFuturos(hoje)
-const anteriores = listarEventos().filter((e) => !futuros.includes(e))
+const futuros = computed(() => listarEventosFuturos(hoje))
+const anteriores = computed(() => listarEventos().filter((e) => !futuros.value.includes(e)))
 </script>
 
 <template>

@@ -7,7 +7,9 @@ import EstadoVazio from '../components/EstadoVazio.vue'
 import HeroDestaque from '../components/HeroDestaque.vue'
 import MapaPontos from '../components/MapaPontos.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarEventosFuturos, listarNoticias, listarNucleos, ultimaEdicao } from '../data'
+import { computed } from 'vue'
+import { useConteudo } from '../composables/conteudo'
+import { listarNucleos } from '../data'
 import { pontosDeNucleos, pontosDeSedes } from '../lib/mapa'
 import { cardsEntidades, livroConea } from '../data/entidades'
 import { atalhosEco, bannersLaterais, instagramFenata, manchetesCfta, noticiasFenata } from '../data/fenata'
@@ -15,15 +17,16 @@ import { site } from '../config/site'
 
 const fmtData = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR')
 
-const noticias = listarNoticias(3)
-const eventos = listarEventosFuturos(new Date()).slice(0, 3)
-const edicao = ultimaEdicao()
+const { listarEventosFuturos, listarNoticias, ultimaEdicao } = useConteudo()
+const noticias = computed(() => listarNoticias(3))
+const eventos = computed(() => listarEventosFuturos(new Date()).slice(0, 3))
+const edicao = computed(() => ultimaEdicao())
 const pontosNucleos = [...pontosDeSedes(), ...pontosDeNucleos(listarNucleos())]
 const perfisInstagram = [
   ...site.redes.filter((r) => r.tipo === 'instagram').map((r) => ({ rotulo: r.rotulo.replace(/^Instagram d[ao] /, ''), url: r.url })),
   { rotulo: 'FENATA', url: instagramFenata.href },
 ]
-const destaques = listarNoticias(5)
+const destaques = computed(() => listarNoticias(5))
 </script>
 
 <template>

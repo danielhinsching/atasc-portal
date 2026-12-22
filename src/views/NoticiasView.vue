@@ -2,9 +2,11 @@
 import CardNoticia from '../components/CardNoticia.vue'
 import EstadoVazio from '../components/EstadoVazio.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarNoticias } from '../data'
+import { useConteudo } from '../composables/conteudo'
+import { computed } from 'vue'
 
-const noticias = listarNoticias()
+const { listarNoticias } = useConteudo()
+const noticias = computed(() => listarNoticias())
 </script>
 
 <template>

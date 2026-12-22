@@ -2,9 +2,11 @@
 import CardCurso from '../components/CardCurso.vue'
 import EstadoVazio from '../components/EstadoVazio.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarCursos } from '../data'
+import { useConteudo } from '../composables/conteudo'
+import { computed } from 'vue'
 
-const cursos = listarCursos()
+const { listarCursos } = useConteudo()
+const cursos = computed(() => listarCursos())
 </script>
 
 <template>

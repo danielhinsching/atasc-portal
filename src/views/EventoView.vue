@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import EstadoVazio from '../components/EstadoVazio.vue'
-import { buscarEvento } from '../data'
+import { useConteudo } from '../composables/conteudo'
 import { dataDoEvento } from '../lib/formatar'
 
 const route = useRoute()
+const { buscarEvento } = useConteudo()
 const evento = computed(() => buscarEvento(String(route.params.slug)))
 const galeria = computed(() => (evento.value?.midias ?? []).filter((m) => m !== evento.value?.capa))
 const altCapa = computed(() => (evento.value?.capa.startsWith('/exemplo/') ? '' : `Cartaz: ${evento.value?.titulo}`))
