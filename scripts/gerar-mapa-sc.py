@@ -1,14 +1,41 @@
 #!/usr/bin/env python3
-"""Gera src/data/mapa-sc.ts (mapa local de Santa Catarina em SVG) a partir dos limites municipais do IBGE.
-Fonte: https://github.com/tbrugz/geodata-br (geojson/geojs-42-mun.json, dados do IBGE).
-Uso: python3 scripts/gerar-mapa-sc.py caminho/do/geojs-42-mun.json"""
+"""Gera src/data/mapa-sc.ts (mapa local de Santa Catarina em SVG).
+Fontes:
+  - limites municipais do IBGE: https://github.com/tbrugz/geodata-br (geojson/geojs-42-mun.json). Esses limites incluem
+    águas marítimas e baías e estão generalizados: a Ilha de Florianópolis aparece colada em São José e Palhoça.
+  - linha de costa: Natural Earth 10m (domínio público), geojson/ne_10m_land.geojson de github.com/nvkelso/natural-earth-vector.
+Cada município é recortado pela terra firme (costa levemente alargada, para não comer terra real), o que separa a ilha, abre as
+baías Norte e Sul e tira o mar dos polígonos. Depois a geometria é simplificada preservando a topologia.
+Requer: pip install shapely
+Uso: python3 scripts/gerar-mapa-sc.py geojs-42-mun.json ne_10m_land.geojson > /dev/null   (grava src/data/mapa-sc.ts)"""
 import json, math, sys
+from shapely.geometry import shape, box, mapping
+from shapely.ops import unary_union
+import shapely
 
-TOL = 0.008  # graus (~800 m): simplificação Douglas-Peucker
+TOL = 0.003           # graus (~330 m): simplificação (mantém o canal da ilha)
+ALARGA_COSTA = 0.0015  # graus (~170 m): folga mínima na costa do Natural Earth
 d = json.load(open(sys.argv[1]))
+terra = json.load(open(sys.argv[2]))
+caixa = box(-54.5, -29.6, -47.8, -25.5)
+massa = unary_union([shape(f['geometry']).intersection(caixa) for f in terra['features'] if shape(f['geometry']).intersects(caixa)]).buffer(ALARGA_COSTA)
+muns_geo = []
+for f in d['features']:
+    g = shape(f['geometry']).buffer(0).intersection(massa)
+    muns_geo.append((f['properties']['name'], g))
+# simplifica tudo junto, mantendo as divisas compartilhadas coladas (shapely >= 2.1); senão, por município com topologia
+try:
+    simp = shapely.coverage_simplify([g for _, g in muns_geo], TOL)
+    muns_geo = [(n, g) for (n, _), g in zip(muns_geo, simp)]
+except Exception:
+    muns_geo = [(n, g.simplify(TOL, preserve_topology=True)) for n, g in muns_geo]
+
+def polys_de(g):
+    return [g] if g.geom_type == 'Polygon' else [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon']
+
+pts = [c for _, g in muns_geo for p in polys_de(g) for c in p.exterior.coords]
 LAT0 = -27.6
 K = math.cos(math.radians(LAT0))
-pts = [c for f in d['features'] for poly in ([f['geometry']['coordinates']] if f['geometry']['type'] == 'Polygon' else f['geometry']['coordinates']) for ring in poly for c in ring]
 lng0, lng1 = min(p[0] for p in pts), max(p[0] for p in pts)
 lat0, lat1 = min(p[1] for p in pts), max(p[1] for p in pts)
 W = 1000.0
@@ -18,38 +45,18 @@ H = (lat1 - lat0) * esc
 def proj(lng, lat):
     return ((lng - lng0) * K * esc, (lat1 - lat) * esc)
 
-def dp(p, tol):
-    if len(p) < 3: return p
-    a, b = p[0], p[-1]
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    n = math.hypot(dx, dy) or 1e-12
-    mi, md = 0, -1
-    for i in range(1, len(p) - 1):
-        dist = abs(dy * p[i][0] - dx * p[i][1] + b[0] * a[1] - b[1] * a[0]) / n
-        if dist > md: md, mi = dist, i
-    if md > tol: return dp(p[:mi + 1], tol)[:-1] + dp(p[mi:], tol)
-    return [a, b]
-
-def path(poly):
+def path(g):
     out = []
-    for ring in poly:
-        pts_ = [tuple(c) for c in ring]
-        # anel fechado: divide no ponto mais distante do início para a simplificação não colapsar
-        k = max(range(len(pts_)), key=lambda i: math.hypot(pts_[i][0] - pts_[0][0], pts_[i][1] - pts_[0][1]))
-        r = dp(pts_[:k + 1], TOL)[:-1] + dp(pts_[k:], TOL)
-        if len(r) < 4: continue
-        xy = [proj(*c) for c in r]
-        out.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in xy[:-1]) + 'Z')
+    for p in polys_de(g):
+        for ring in [p.exterior, *p.interiors]:
+            xy = [proj(*c) for c in ring.coords]
+            if len(xy) < 4: continue
+            out.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in xy[:-1]) + 'Z')
     return ''.join(out)
 
-muns = []
-for f in d['features']:
-    g = f['geometry']
-    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
-    dd = ''.join(path(p) for p in polys)
-    muns.append((f['properties']['name'], dd))
+muns = [(n, path(g)) for n, g in muns_geo if not g.is_empty]
 
-ts = f'''// GERADO por scripts/gerar-mapa-sc.py (não edite à mão). Limites municipais: IBGE, via github.com/tbrugz/geodata-br.
+ts = f'''// GERADO por scripts/gerar-mapa-sc.py (não edite à mão). Limites municipais: IBGE (github.com/tbrugz/geodata-br) recortados pela costa do Natural Earth.
 // Mapa local de Santa Catarina em SVG: funciona sem internet e sem serviço de mapas.
 export const mapaSC = {{
   largura: {W:.0f},
