@@ -79,7 +79,7 @@ async function salvar(publicar: boolean | null) {
       const v = (valores[c.chave] ?? '').trim()
       if (c.tipo === 'imagem' || c.tipo === 'pdf') {
         reg[c.chave] = arquivos[c.chave] ? await enviarArquivo(c.bucket!, arquivos[c.chave]!) : v || null
-      } else if (c.tipo === 'numero') reg[c.chave] = v === '' ? 0 : Number(v)
+      } else if (c.tipo === 'numero') reg[c.chave] = v === '' ? (c.chave === 'ordem' ? 0 : null) : Number(v)
       else reg[c.chave] = v === '' ? null : v
     }
     if (props.modulo.slugDe && !editando.value) reg.slug = `${slugify(valores[props.modulo.slugDe])}-${Math.random().toString(36).slice(2, 6)}`
@@ -139,7 +139,7 @@ const vencida = (l: Linha) => typeof l.validade === 'string' && l.validade < new
           <p v-else-if="valores[c.chave] || arquivos[c.chave]" class="text-sm">Arquivo: {{ arquivos[c.chave]?.name ?? 'já enviado' }}</p>
           <input :id="`c-${c.chave}`" type="file" :accept="c.tipo === 'pdf' ? 'application/pdf' : c.bucket === 'agricolino' ? 'image/*' : 'image/jpeg,image/png,image/webp'" @change="escolher(c, $event)" />
         </div>
-        <input v-else :id="`c-${c.chave}`" v-model="valores[c.chave]" :type="c.tipo === 'data' ? 'date' : c.tipo === 'numero' ? 'number' : c.tipo === 'url' ? 'url' : 'text'" class="min-h-11 w-full rounded border border-linha px-3" />
+        <input v-else :id="`c-${c.chave}`" v-model="valores[c.chave]" :type="c.tipo === 'data' ? 'date' : c.tipo === 'numero' ? 'number' : c.tipo === 'url' ? 'url' : 'text'" :step="c.tipo === 'numero' ? 'any' : undefined" class="min-h-11 w-full rounded border border-linha px-3" />
         <p v-if="c.ajuda" class="mt-1 text-xs text-suave">{{ c.ajuda }}</p>
       </div>
       <div class="flex flex-wrap gap-3">

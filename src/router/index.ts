@@ -54,6 +54,8 @@ export const routes = [
       { path: '', component: admin(() => import('../views/admin/AdminHome.vue')) },
       { path: 'vagas', component: admin(() => import('../views/admin/AdminVagas.vue')) },
       { path: 'filiacoes', component: admin(() => import('../views/admin/AdminFiliacoes.vue')) },
+      { path: 'galeria', component: admin(() => import('../views/admin/AdminGaleria.vue')) },
+      { path: 'configuracoes', component: admin(() => import('../views/admin/AdminConfig.vue')) },
       { path: 'usuarios', component: admin(() => import('../views/admin/AdminUsuarios.vue')), meta: { soAdmin: true } },
       { path: ':modulo', component: admin(() => import('../views/admin/AdminModulo.vue')) },
     ],

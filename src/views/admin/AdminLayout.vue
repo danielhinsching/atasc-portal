@@ -21,6 +21,8 @@ const link = 'block rounded px-3 py-2 text-sm font-semibold hover:bg-white/10'
         <RouterLink to="/admin/vagas" :class="link" active-class="bg-white/15">Vagas</RouterLink>
         <RouterLink to="/admin/filiacoes" :class="link" active-class="bg-white/15">Filiações</RouterLink>
         <RouterLink v-for="m in MODULOS.filter((x) => x.id !== 'vagas')" :key="m.id" :to="`/admin/${m.id}`" :class="link" active-class="bg-white/15">{{ m.rotulo }}</RouterLink>
+        <RouterLink to="/admin/galeria" :class="link" active-class="bg-white/15">Galeria de fotos</RouterLink>
+        <RouterLink to="/admin/configuracoes" :class="link" active-class="bg-white/15">Configurações</RouterLink>
         <RouterLink v-if="auth.admin" to="/admin/usuarios" :class="link" active-class="bg-white/15">Usuários</RouterLink>
       </nav>
       <div class="hidden border-t border-white/20 p-4 text-xs md:block">

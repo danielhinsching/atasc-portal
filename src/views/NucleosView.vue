@@ -2,10 +2,12 @@
 import { ref } from 'vue'
 import MapaPontos from '../components/MapaPontos.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarNucleos } from '../data'
+import { computed } from 'vue'
+import { useConteudo } from '../composables/conteudo'
 import { pontosDeNucleos, temLocalizacao } from '../lib/mapa'
 
-const pontos = pontosDeNucleos(listarNucleos())
+const { listarNucleos } = useConteudo()
+const pontos = computed(() => pontosDeNucleos(listarNucleos()))
 const selecionado = ref<string | undefined>()
 </script>
 

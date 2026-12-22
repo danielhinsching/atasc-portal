@@ -1,3 +1,6 @@
+import { reactive } from 'vue'
+import { supabase } from '../lib/supabase'
+
 export interface ItemMenu {
   rotulo: string
   to?: string
@@ -42,7 +45,7 @@ export const menuPrincipal: ItemMenu[] = [
   { rotulo: 'Contato', to: '/contato' },
 ]
 
-export const site = {
+export const site = reactive({
   nome: 'ATASC',
   nomeCompleto: 'Associação Estadual dos Técnicos Agrícolas de Santa Catarina',
   sobre: 'Entidade que representa os técnicos agrícolas de Santa Catarina.',
@@ -70,4 +73,21 @@ export const site = {
   // Agenda de TESTE (feriados do Brasil, pública do Google) até o Eliton liberar a agenda oficial da ATASC.
   agendaGoogleId: 'pt.brazilian#holiday@group.v.calendar.google.com' as string,
   agendaDeTeste: true,
+})
+
+export type Rede = { rotulo: string; tipo: 'instagram' | 'facebook' | 'linkedin'; url: string; header?: boolean }
+export const CAMPOS_CONTATO = ['email', 'telefone', 'celular', 'whatsapp', 'endereco'] as const
+
+/** Contatos e redes editados no painel (tabela config_site) valem sobre os valores acima; sem banco, ficam os padrões. */
+export async function carregarConfigSite(): Promise<void> {
+  if (!supabase) return
+  const { data, error } = await supabase.from('config_site').select('chave,valor')
+  if (error || !data) return
+  for (const l of data as { chave: string; valor: unknown }[]) {
+    if (l.chave === 'contato' && l.valor && typeof l.valor === 'object') {
+      const v = l.valor as Record<string, unknown>
+      for (const k of CAMPOS_CONTATO) if (typeof v[k] === 'string' && v[k]) site[k] = v[k] as string
+    }
+    if (l.chave === 'redes' && Array.isArray(l.valor)) site.redes = l.valor as Rede[]
+  }
 }

@@ -1,6 +1,8 @@
 import { ref } from 'vue'
 import * as estatico from '../data'
-import type { Agricolino, Curso, Evento, LinkUtil, Noticia } from '../data/types'
+import { sedes as sedesEstaticas } from '../data/sedes'
+import type { Agricolino, Curso, Escola, Evento, LinkUtil, Noticia, Nucleo } from '../data/types'
+import type { SedeEntidade } from '../data/sedes'
 import { supabase } from '../lib/supabase'
 
 /* Fonte do conteúdo do site. Com o banco ativo e respondendo, o painel é a única fonte (inclusive se estiver vazio).
@@ -24,10 +26,25 @@ export const doAgricolino = (l: L): Agricolino => ({
 })
 export const doLink = (l: L): LinkUtil => ({ categoria: s(l.categoria) ?? 'Outros', titulo: String(l.titulo), url: String(l.url) })
 
+const num = (v: unknown) => (v == null ? null : Number(v))
+export const doNucleo = (l: L): Nucleo => ({
+  id: String(l.chave ?? l.id), nome: String(l.nome), cidade: s(l.cidade) ?? '', lat: num(l.lat), lng: num(l.lng),
+  organizado: l.organizado !== false, presidente: s(l.presidente), email: s(l.email), telefone: s(l.telefone),
+})
+export const daEscola = (l: L): Escola => ({
+  id: String(l.chave ?? l.id), nome: String(l.nome), cidade: s(l.cidade) ?? '', tipo: s(l.tipo) ?? 'Escola', lat: num(l.lat), lng: num(l.lng),
+  mantenedora: s(l.mantenedora), endereco: s(l.endereco), telefone: s(l.telefone), email: s(l.email), site: s(l.site),
+})
+export const daSede = (l: L): SedeEntidade => ({
+  id: String(l.chave) as SedeEntidade['id'], sigla: s(l.sigla) ?? '', nome: String(l.nome), endereco: s(l.endereco) ?? '', telefone: s(l.telefone), email: s(l.email),
+  site: s(l.site) ?? '', lat: Number(l.lat), lng: Number(l.lng), fachada: s(l.fachada_url),
+})
+
 const usaBanco = ref(false)
 const db = {
   noticias: ref<Noticia[]>([]), eventos: ref<Evento[]>([]), cursos: ref<Curso[]>([]),
   agricolinos: ref<Agricolino[]>([]), links: ref<LinkUtil[]>([]),
+  nucleos: ref<Nucleo[]>([]), escolas: ref<Escola[]>([]), sedes: ref<SedeEntidade[]>([]),
 }
 let carregou = false
 
@@ -41,17 +58,21 @@ export async function carregarConteudo(): Promise<void> {
   if (carregou || !supabase) return
   carregou = true
   const q = (t: string) => supabase!.from(t).select('*')
-  const [n, e, em, c, cm, a, k] = await Promise.all([
+  const [n, e, em, c, cm, a, k, nu, es, se] = await Promise.all([
     q('noticias').order('data_publicacao', { ascending: false }), q('eventos'), q('evento_midias').eq('tipo', 'foto').order('ordem'),
     q('cursos'), q('curso_midias').eq('tipo', 'foto').order('ordem'), q('agricolinos').order('data_edicao', { ascending: false }), q('links_uteis').order('ordem'),
+    q('nucleos').order('cidade'), q('escolas').order('nome'), q('sede').order('criado_em'),
   ])
-  if ([n, e, em, c, cm, a, k].some((r) => r.error)) return // mantém o estático
+  if ([n, e, em, c, cm, a, k, nu, es, se].some((r) => r.error)) return // mantém o estático
   const mev = midiasPor(em.data, 'evento_id'); const mcu = midiasPor(cm.data, 'curso_id')
   db.noticias.value = (n.data as L[]).filter((x) => x.slug).map(daNoticia)
   db.eventos.value = (e.data as L[]).filter((x) => x.slug).map((x) => doEvento(x, mev.get(String(x.id)) ?? []))
   db.cursos.value = (c.data as L[]).filter((x) => x.slug).map((x) => doCurso(x, mcu.get(String(x.id)) ?? []))
   db.agricolinos.value = (a.data as L[]).map(doAgricolino)
   db.links.value = (k.data as L[]).map(doLink)
+  db.nucleos.value = (nu.data as L[]).map(doNucleo)
+  db.escolas.value = (es.data as L[]).map(daEscola)
+  db.sedes.value = (se.data as L[]).filter((x) => x.chave).map(daSede)
   usaBanco.value = true
 }
 
@@ -75,6 +96,9 @@ export function useConteudo() {
     listarAgricolinos: (): Agricolino[] => (usaBanco.value ? db.agricolinos.value : estatico.listarAgricolinos()),
     ultimaEdicao: (): Agricolino | null => (usaBanco.value ? db.agricolinos.value[0] ?? null : estatico.ultimaEdicao()),
     buscarAgricolino: (id: string) => (usaBanco.value ? db.agricolinos.value.find((x) => x.id === id) : estatico.buscarAgricolino(id)),
+    listarNucleos: (): Nucleo[] => (usaBanco.value ? db.nucleos.value : estatico.listarNucleos()),
+    listarEscolas: (): Escola[] => (usaBanco.value ? db.escolas.value : estatico.listarEscolas()),
+    listarSedes: (): SedeEntidade[] => (usaBanco.value ? db.sedes.value : sedesEstaticas),
     listarLinks: (): LinkUtil[] => (usaBanco.value ? db.links.value : estatico.listarLinks()),
   }
 }

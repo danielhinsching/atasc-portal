@@ -3,13 +3,12 @@ import { ref } from 'vue'
 import MapaPontos from '../components/MapaPontos.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
 import { site } from '../config/site'
-import { listarEscolas } from '../data'
+import { computed } from 'vue'
+import { useConteudo } from '../composables/conteudo'
 import { pontosDeEscolas, pontosDeSedes, temLocalizacao, type PontoMapa } from '../lib/mapa'
 
-const pontos: PontoMapa[] = [
-  ...pontosDeSedes(),
-  ...pontosDeEscolas(listarEscolas()),
-]
+const { listarEscolas, listarSedes } = useConteudo()
+const pontos = computed<PontoMapa[]>(() => [...pontosDeSedes(listarSedes()), ...pontosDeEscolas(listarEscolas())])
 const selecionado = ref<string | undefined>()
 </script>
 

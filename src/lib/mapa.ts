@@ -1,5 +1,5 @@
 import type { Escola, Nucleo } from '../data'
-import { sedes } from '../data/sedes'
+import { sedes as sedesEstaticas, type SedeEntidade } from '../data/sedes'
 
 export interface PontoMapa {
   id: string
@@ -31,7 +31,7 @@ export function pontosDeEscolas(escolas: Escola[]): PontoMapa[] {
 export const temLocalizacao = (p: PontoMapa): p is PontoMapa & { lat: number; lng: number } => p.lat !== null && p.lng !== null
 
 // ATASC, SINTAGRI e CONEA dividem o mesmo prédio em Florianópolis: no mapa viram um ponto só, com um card comum.
-export function pontosDeSedes(): PontoMapa[] {
+export function pontosDeSedes(sedes: SedeEntidade[] = sedesEstaticas): PontoMapa[] {
   const predio = sedes.filter((s) => ['atasc', 'sintagri', 'conea'].includes(s.id))
   const outras = sedes.filter((s) => !predio.includes(s))
   const base = predio[0]

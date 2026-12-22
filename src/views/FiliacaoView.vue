@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
+import { site } from '../config/site'
 import { ENVIO_ATIVO, emailValido, enviarFiliacao, telefoneValido } from '../lib/filiacao'
 
-const form = reactive({ nome: '', email: '', telefone: '' })
-const erros = reactive({ nome: '', email: '', telefone: '' })
+const form = reactive({ nome: '', email: '', telefone: '', aceite: false })
+const erros = reactive({ nome: '', email: '', telefone: '', aceite: '' })
 const enviando = ref(false)
 const enviado = ref(false)
 const erroEnvio = ref('')
@@ -13,7 +14,8 @@ function validar() {
   erros.nome = form.nome.trim().length >= 3 ? '' : 'Informe seu nome completo.'
   erros.email = emailValido(form.email) ? '' : 'Informe um e-mail válido.'
   erros.telefone = telefoneValido(form.telefone) ? '' : 'Informe um telefone com DDD.'
-  return !erros.nome && !erros.email && !erros.telefone
+  erros.aceite = form.aceite ? '' : 'Para enviar, é preciso concordar com o uso dos dados.'
+  return !erros.nome && !erros.email && !erros.telefone && !erros.aceite
 }
 async function enviar() {
   if (!validar()) return
@@ -59,7 +61,20 @@ async function enviar() {
         <p v-if="erros.telefone" id="e-tel" class="mt-1 text-sm text-red-700">{{ erros.telefone }}</p>
       </div>
       <p v-if="erroEnvio" role="alert" class="text-sm text-red-700">{{ erroEnvio }}</p>
-      <p class="text-xs text-suave">Usamos seus dados apenas para contato sobre a filiação à ATASC (LGPD).</p>
+      <details class="rounded border border-linha p-3 text-xs text-suave">
+        <summary class="cursor-pointer font-semibold text-escura">Como a ATASC usa os seus dados (LGPD)</summary>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li><strong>Quais dados:</strong> nome, e-mail e telefone que você informar aqui.</li>
+          <li><strong>Para quê:</strong> somente para a equipe da ATASC entrar em contato e concluir a sua filiação.</li>
+          <li><strong>Quem vê:</strong> a equipe autorizada da ATASC. Não vendemos nem repassamos seus dados a terceiros.</li>
+          <li><strong>Por quanto tempo:</strong> enquanto durar o processo de filiação e as obrigações da associação.</li>
+          <li><strong>Seus direitos:</strong> pedir acesso, correção ou exclusão dos dados a qualquer momento, pelo e-mail {{ site.email }}.</li>
+        </ul>
+      </details>
+      <div>
+        <label class="flex items-start gap-2 text-sm"><input id="f-aceite" v-model="form.aceite" type="checkbox" class="mt-1 size-5" :aria-invalid="!!erros.aceite" :aria-describedby="erros.aceite ? 'e-aceite' : undefined" /> <span>Li e concordo com o uso dos meus dados para contato sobre a filiação à ATASC.</span></label>
+        <p v-if="erros.aceite" id="e-aceite" class="mt-1 text-sm text-red-700">{{ erros.aceite }}</p>
+      </div>
       <button type="submit" :disabled="enviando" class="inline-flex min-h-12 items-center justify-center rounded-full bg-primaria px-8 font-titulo text-sm font-extrabold uppercase text-white hover:bg-escura disabled:opacity-60">{{ enviando ? 'Enviando…' : 'Quero me filiar' }}</button>
     </form>
   </div>
