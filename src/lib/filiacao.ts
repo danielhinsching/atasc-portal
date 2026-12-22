@@ -1,10 +1,14 @@
+import { supabase, supabaseAtivo } from './supabase'
+
 export interface PedidoFiliacao { nome: string; email: string; telefone: string }
 
-// Versão de demonstração: ainda não envia nada. Quando o painel administrativo existir, troque o corpo desta
-// função pelo envio ao banco (o formulário e as telas não mudam).
-export const ENVIO_ATIVO = false
-export async function enviarFiliacao(_pedido: PedidoFiliacao): Promise<void> {
-  await new Promise((r) => setTimeout(r, 400))
+/** Com o banco configurado o pedido vai para o painel (aba Filiações). Sem ele, o formulário segue em modo de demonstração. */
+export const ENVIO_ATIVO = supabaseAtivo
+export async function enviarFiliacao(p: PedidoFiliacao): Promise<void> {
+  if (!supabase) { await new Promise((r) => setTimeout(r, 400)); return }
+  // Sem .select(): visitantes podem criar o pedido, mas não ler pedidos (regra do banco).
+  const { error } = await supabase.from('filiacoes').insert({ nome: p.nome, email: p.email, telefone: p.telefone, consentimento_lgpd: true })
+  if (error) throw new Error('Não foi possível enviar agora. Tente de novo em instantes ou fale conosco pelo WhatsApp.')
 }
 
 export const emailValido = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim())

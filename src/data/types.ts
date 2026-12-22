@@ -65,6 +65,11 @@ export interface Vaga {
   empresa: string
   cidade: string
   tipo: 'emprego' | 'estagio'
+  descricao?: string
+  contato?: string
+  link?: string
+  imagem?: string
+  validade?: string
 }
 export interface LinkUtil {
   categoria: string

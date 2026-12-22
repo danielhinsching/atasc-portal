@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import EstadoVazio from '../components/EstadoVazio.vue'
 import SecaoTitulo from '../components/SecaoTitulo.vue'
-import { listarVagas } from '../data'
+import { useVagas } from '../composables/vagas'
 
-const vagas = listarVagas()
+const { vagas } = useVagas()
 const rotulo = { emprego: 'Emprego', estagio: 'Estágio' } as const
 </script>
 

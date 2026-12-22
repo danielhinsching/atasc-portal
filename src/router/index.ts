@@ -20,6 +20,10 @@ import NoticiasView from '../views/NoticiasView.vue'
 import NaoEncontradoView from '../views/NaoEncontradoView.vue'
 import NucleosView from '../views/NucleosView.vue'
 
+import { useAuth } from '../stores/auth'
+
+const admin = (c: () => Promise<unknown>) => c as () => Promise<never>
+
 export const routes = [
   { path: '/', component: HomeView },
   { path: '/entidade', component: EntidadeView },
@@ -41,6 +45,19 @@ export const routes = [
   { path: '/agricolino/:id', component: AgricolinoView },
   { path: '/filie-se', component: FiliacaoView },
   { path: '/contato', component: ContatoView },
+  { path: '/admin/entrar', component: admin(() => import('../views/admin/AdminEntrar.vue')), meta: { admin: true } },
+  {
+    path: '/admin',
+    component: admin(() => import('../views/admin/AdminLayout.vue')),
+    meta: { admin: true, requerLogin: true },
+    children: [
+      { path: '', component: admin(() => import('../views/admin/AdminHome.vue')) },
+      { path: 'vagas', component: admin(() => import('../views/admin/AdminVagas.vue')) },
+      { path: 'filiacoes', component: admin(() => import('../views/admin/AdminFiliacoes.vue')) },
+      { path: 'usuarios', component: admin(() => import('../views/admin/AdminUsuarios.vue')), meta: { soAdmin: true } },
+      { path: ':modulo', component: admin(() => import('../views/admin/AdminModulo.vue')) },
+    ],
+  },
   { path: '/:pathMatch(.*)*', component: NaoEncontradoView },
 ]
 
@@ -48,4 +65,14 @@ export const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior: () => ({ top: 0 }),
+})
+
+router.beforeEach(async (to) => {
+  if (!to.matched.some((r) => r.meta.admin)) return true
+  const auth = useAuth()
+  await auth.iniciar()
+  if (to.path === '/admin/entrar') return auth.logado ? '/admin' : true
+  if (!auth.logado) return '/admin/entrar'
+  if (to.matched.some((r) => r.meta.soAdmin) && !auth.admin) return '/admin'
+  return true
 })
