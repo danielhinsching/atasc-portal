@@ -9,7 +9,7 @@ const rotulo = { emprego: 'Emprego', estagio: 'Estágio' } as const
 
 <template>
   <div class="mx-auto max-w-[900px] px-5 py-8">
-    <SecaoTitulo titulo="Empregos e estágios" />
+    <SecaoTitulo h1 titulo="Empregos e estágios" />
     <ul v-if="vagas.length" class="space-y-3">
       <li v-for="v in vagas" :key="v.id">
         <RouterLink :to="`/empregos/${v.id}`" class="block rounded-card bg-white p-4 shadow-card hover:border-primaria">

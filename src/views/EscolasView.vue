@@ -14,7 +14,7 @@ const selecionado = ref<string | undefined>()
 
 <template>
   <div class="mx-auto max-w-[1200px] px-5 py-8">
-    <SecaoTitulo titulo="Escolas" />
+    <SecaoTitulo h1 titulo="Escolas" />
     <p class="mb-5 max-w-2xl text-suave">Instituições de ensino técnico agrícola de Santa Catarina. Lista do CONEA, com as sedes da ATASC, do SINTAGRI, do CONEA e da Unitagri em destaque.</p>
     <div class="grid gap-5 lg:grid-cols-[2fr_1fr]">
       <MapaPontos :pontos="pontos" :selecionado-id="selecionado" @selecionar="selecionado = $event" />

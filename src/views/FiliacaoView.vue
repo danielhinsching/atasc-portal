@@ -4,7 +4,7 @@ import SecaoTitulo from '../components/SecaoTitulo.vue'
 import { site } from '../config/site'
 import { ENVIO_ATIVO, emailValido, enviarFiliacao, telefoneValido } from '../lib/filiacao'
 
-const form = reactive({ nome: '', email: '', telefone: '', aceite: false })
+const form = reactive({ nome: '', email: '', telefone: '', aceite: false, site: '' })
 const erros = reactive({ nome: '', email: '', telefone: '', aceite: '' })
 const enviando = ref(false)
 const enviado = ref(false)
@@ -19,6 +19,7 @@ function validar() {
 }
 async function enviar() {
   if (!validar()) return
+  if (form.site) { enviado.value = true; return } // campo-armadilha preenchido por robô
   enviando.value = true
   erroEnvio.value = ''
   try {
@@ -34,7 +35,7 @@ async function enviar() {
 
 <template>
   <div class="mx-auto max-w-[640px] px-5 py-8">
-    <SecaoTitulo titulo="Filie-se à ATASC" />
+    <SecaoTitulo h1 titulo="Filie-se à ATASC" />
     <p v-if="!ENVIO_ATIVO" data-aviso-demo class="mb-4 rounded-card border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
       Pré-visualização: este formulário mostra como será a filiação. Por enquanto os dados não são enviados.
     </p>
@@ -43,8 +44,9 @@ async function enviar() {
       <p class="mt-2">Nossa equipe vai entrar em contato pelo telefone informado para concluir a sua filiação.</p>
       <RouterLink to="/" class="mt-5 inline-flex min-h-11 items-center rounded-full bg-primaria px-6 font-titulo text-xs font-bold uppercase text-white hover:bg-escura">Voltar ao início</RouterLink>
     </div>
-    <form v-else novalidate class="space-y-4 rounded-card bg-white p-6 shadow-card" @submit.prevent="enviar">
+    <form v-else novalidate class="relative space-y-4 rounded-card bg-white p-6 shadow-card" @submit.prevent="enviar">
       <p class="text-suave">Deixe seus dados e a equipe da ATASC entra em contato para concluir a sua filiação.</p>
+      <div class="absolute -left-[9999px]" aria-hidden="true"><label>Não preencha<input v-model="form.site" type="text" tabindex="-1" autocomplete="off" /></label></div>
       <div>
         <label for="f-nome" class="mb-1 block text-sm font-semibold">Nome completo</label>
         <input id="f-nome" v-model="form.nome" type="text" autocomplete="name" class="min-h-11 w-full rounded border border-linha px-3" :aria-invalid="!!erros.nome" :aria-describedby="erros.nome ? 'e-nome' : undefined" />

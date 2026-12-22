@@ -31,6 +31,7 @@ const destaques = computed(() => listarNoticias(5))
 
 <template>
   <div class="mx-auto max-w-[1200px] space-y-10 px-5 py-6">
+    <h1 class="sr-only">ATASC, Associação Estadual dos Técnicos Agrícolas de Santa Catarina</h1>
     <div data-bloco="destaque" class="grid gap-5 lg:grid-cols-[2fr_1fr]">
       <HeroDestaque v-if="destaques.length" :itens="destaques" />
       <EstadoVazio v-else mensagem="Nenhum destaque no momento." />
@@ -111,7 +112,7 @@ const destaques = computed(() => listarNoticias(5))
               <p class="text-xs text-suave">{{ fmtData(n.data) }}</p>
               <h3 class="font-titulo text-base font-bold"><a :href="n.href" target="_blank" rel="noopener noreferrer" class="hover:text-primaria">{{ n.titulo }}</a></h3>
               <p class="line-clamp-2 text-sm text-suave">{{ n.resumo }}</p>
-              <a :href="n.href" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase text-primaria">Ler mais</a>
+              <a :href="n.href" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-xs font-bold uppercase text-primaria">Ler mais</a>
             </div>
           </li>
         </ul>

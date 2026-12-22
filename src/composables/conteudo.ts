@@ -3,6 +3,7 @@ import * as estatico from '../data'
 import { sedes as sedesEstaticas } from '../data/sedes'
 import type { Agricolino, Curso, Escola, Evento, LinkUtil, Noticia, Nucleo } from '../data/types'
 import type { SedeEntidade } from '../data/sedes'
+import { hojeSP } from '../lib/data'
 import { supabase } from '../lib/supabase'
 
 /* Fonte do conteúdo do site. Com o banco ativo e respondendo, o painel é a única fonte (inclusive se estiver vazio).
@@ -47,6 +48,7 @@ const db = {
   nucleos: ref<Nucleo[]>([]), escolas: ref<Escola[]>([]), sedes: ref<SedeEntidade[]>([]),
 }
 let carregou = false
+let ultimaTentativa = 0
 
 function midiasPor(linhas: L[] | null, chave: string): Map<string, string[]> {
   const m = new Map<string, string[]>()
@@ -55,8 +57,8 @@ function midiasPor(linhas: L[] | null, chave: string): Map<string, string[]> {
 }
 
 export async function carregarConteudo(): Promise<void> {
-  if (carregou || !supabase) return
-  carregou = true
+  if (carregou || !supabase || Date.now() - ultimaTentativa < 30_000) return
+  ultimaTentativa = Date.now()
   const q = (t: string) => supabase!.from(t).select('*')
   const [n, e, em, c, cm, a, k, nu, es, se] = await Promise.all([
     q('noticias').order('data_publicacao', { ascending: false }), q('eventos'), q('evento_midias').eq('tipo', 'foto').order('ordem'),
@@ -74,6 +76,7 @@ export async function carregarConteudo(): Promise<void> {
   db.escolas.value = (es.data as L[]).map(daEscola)
   db.sedes.value = (se.data as L[]).filter((x) => x.chave).map(daSede)
   usaBanco.value = true
+  carregou = true
 }
 
 export function useConteudo() {
@@ -88,7 +91,8 @@ export function useConteudo() {
     listarEventos: (): Evento[] => (usaBanco.value ? [...db.eventos.value].sort((x, y) => y.inicio.localeCompare(x.inicio)) : estatico.listarEventos()),
     listarEventosFuturos(hoje: Date): Evento[] {
       if (!usaBanco.value) return estatico.listarEventosFuturos(hoje)
-      return db.eventos.value.filter((x) => x.inicio && new Date(x.inicio).getTime() > hoje.getTime()).sort((x, y) => x.inicio.localeCompare(y.inicio))
+      const dia = hojeSP(hoje)
+      return db.eventos.value.filter((x) => x.inicio && (x.inicio.length <= 10 ? x.inicio >= dia : new Date(x.inicio).getTime() > hoje.getTime())).sort((x, y) => x.inicio.localeCompare(y.inicio))
     },
     buscarEvento: (slug: string) => (usaBanco.value ? db.eventos.value.find((x) => x.slug === slug) : estatico.buscarEvento(slug)),
     listarCursos: (): Curso[] => (usaBanco.value ? db.cursos.value : estatico.listarCursos()),

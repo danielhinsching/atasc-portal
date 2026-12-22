@@ -78,3 +78,14 @@ router.beforeEach(async (to) => {
   if (to.matched.some((r) => r.meta.soAdmin) && !auth.admin) return '/admin'
   return true
 })
+
+const TITULOS: Record<string, string> = {
+  entidade: 'A Entidade', nucleos: 'Núcleos regionais', 'tecnico-agricola': 'Técnico Agrícola', empregos: 'Empregos e estágios',
+  'links-uteis': 'Links úteis', escolas: 'Escolas', eventos: 'Eventos', cursos: 'Cursos', noticias: 'Notícias', 'noticias-fenata': 'Notícias da FENATA',
+  'livro-conea': 'Livro do CONEA', agricolino: 'Agricolino', 'filie-se': 'Filie-se', contato: 'Contato', admin: 'Painel',
+}
+router.afterEach((to) => {
+  const base = 'ATASC · Técnicos Agrícolas de Santa Catarina'
+  const t = TITULOS[to.path.split('/')[1] ?? '']
+  document.title = t ? `${t} · ATASC` : base
+})

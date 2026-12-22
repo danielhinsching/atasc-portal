@@ -39,9 +39,9 @@ onBeforeUnmount(() => { cancelAnimationFrame(quadro); clearInterval(timer) })
       <slot />
     </div>
     <div v-if="total > 1" class="flex items-center justify-center gap-3 py-1.5">
-      <button type="button" class="flex size-7 items-center justify-center rounded-full text-lg leading-none text-primaria hover:bg-primaria/10 disabled:opacity-30" aria-label="Anterior" :disabled="atual <= 0" @click="ir(atual - 1)">‹</button>
-      <span class="flex gap-1.5"><button v-for="i in total" :key="i" type="button" class="size-2 rounded-full" :class="i - 1 === atual ? 'bg-primaria' : 'bg-linha'" :aria-label="`Ir para o item ${i}`" :aria-current="i - 1 === atual" @click="ir(i - 1)" /></span>
-      <button type="button" class="flex size-7 items-center justify-center rounded-full text-lg leading-none text-primaria hover:bg-primaria/10 disabled:opacity-30" aria-label="Próximo" :disabled="atual >= total - 1" @click="ir(atual + 1)">›</button>
+      <button type="button" class="flex size-11 items-center justify-center rounded-full text-lg leading-none text-primaria hover:bg-primaria/10 disabled:opacity-30" aria-label="Anterior" :disabled="atual <= 0" @click="ir(atual - 1)">‹</button>
+      <span class="flex gap-1.5"><button v-for="i in total" :key="i" type="button" class="relative size-2 rounded-full before:absolute before:-inset-3 before:content-['']" :class="i - 1 === atual ? 'bg-primaria' : 'bg-linha'" :aria-label="`Ir para o item ${i}`" :aria-current="i - 1 === atual" @click="ir(i - 1)" /></span>
+      <button type="button" class="flex size-11 items-center justify-center rounded-full text-lg leading-none text-primaria hover:bg-primaria/10 disabled:opacity-30" aria-label="Próximo" :disabled="atual >= total - 1" @click="ir(atual + 1)">›</button>
     </div>
   </div>
 </template>

@@ -14,16 +14,16 @@ import BotaoInstalar from './BotaoInstalar.vue'
       <div>
         <h2 class="mb-3 font-titulo text-base font-bold uppercase text-white">Acesso rápido</h2>
         <ul class="space-y-1 text-sm">
-          <li><RouterLink to="/contato" class="hover:text-white">Contato</RouterLink></li>
-          <li><a :href="site.proindPF" target="_blank" rel="noopener noreferrer" class="hover:text-white">Proind: associado PF</a></li>
-          <li><a :href="site.proindPJ" target="_blank" rel="noopener noreferrer" class="hover:text-white">Proind: empresa PJ</a></li>
+          <li><RouterLink to="/contato" class="inline-block py-3 hover:text-white">Contato</RouterLink></li>
+          <li><a :href="site.proindPF" target="_blank" rel="noopener noreferrer" class="inline-block py-3 hover:text-white">Proind: associado PF</a></li>
+          <li><a :href="site.proindPJ" target="_blank" rel="noopener noreferrer" class="inline-block py-3 hover:text-white">Proind: empresa PJ</a></li>
         </ul>
         <div class="mt-3"><BotaoInstalar /></div>
       </div>
       <div>
         <h2 class="mb-3 font-titulo text-base font-bold uppercase text-white">Fale conosco</h2>
         <address class="space-y-1 text-sm not-italic">
-          <p><a :href="`mailto:${site.email}`" class="hover:text-white">{{ site.email }}</a></p>
+          <p><a :href="`mailto:${site.email}`" class="inline-block py-3 hover:text-white">{{ site.email }}</a></p>
           <p>{{ site.telefone }} · WhatsApp {{ site.celular }}</p>
           <p>{{ site.endereco }}</p>
         </address>

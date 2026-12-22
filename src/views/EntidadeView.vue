@@ -17,7 +17,7 @@ const conteudo = computed(() => buscarConteudo(atual.value))
 
 <template>
   <div class="mx-auto max-w-[900px] px-5 py-8">
-    <SecaoTitulo titulo="A Entidade" />
+    <SecaoTitulo h1 titulo="A Entidade" />
     <nav class="mb-6 flex flex-wrap gap-2" aria-label="Seções da entidade">
       <RouterLink v-for="a in abas" :key="a.slug" :to="`/entidade?aba=${a.slug}`" class="inline-flex min-h-11 items-center rounded-full px-5 font-titulo text-xs font-bold uppercase" :class="atual === a.slug ? 'bg-primaria text-white' : 'bg-white text-primaria shadow-card'" :aria-current="atual === a.slug ? 'page' : undefined">{{ a.rotulo }}</RouterLink>
     </nav>

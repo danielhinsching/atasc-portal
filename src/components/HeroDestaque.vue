@@ -53,7 +53,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(quadro); clearInterval(timer) })
       <button type="button" aria-label="Notícia anterior" class="absolute left-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-3xl leading-none text-white backdrop-blur hover:bg-black/65 md:left-4 md:size-12" @click="ir(atual - 1)"><span aria-hidden="true" class="-mt-1">‹</span></button>
       <button type="button" aria-label="Próxima notícia" class="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-3xl leading-none text-white backdrop-blur hover:bg-black/65 md:right-4 md:size-12" @click="ir(atual + 1)"><span aria-hidden="true" class="-mt-1">›</span></button>
       <div class="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1" role="group" aria-label="Escolher destaque">
-        <button v-for="(_, i) in itens" :key="i" type="button" class="flex size-6 items-center justify-center" :aria-label="`Ir para a notícia ${i + 1}`" :aria-current="i === atual" @click="ir(i)"><span class="size-2.5 rounded-full border border-white" :class="i === atual ? 'bg-white' : 'bg-transparent'" /></button>
+        <button v-for="(_, i) in itens" :key="i" type="button" class="flex size-11 items-center justify-center" :aria-label="`Ir para a notícia ${i + 1}`" :aria-current="i === atual" @click="ir(i)"><span class="size-2.5 rounded-full border border-white" :class="i === atual ? 'bg-white' : 'bg-transparent'" /></button>
       </div>
     </template>
   </section>

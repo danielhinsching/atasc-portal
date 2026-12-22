@@ -1,3 +1,4 @@
+import { hojeSP } from '../lib/data'
 import { onMounted, ref } from 'vue'
 import { listarVagas } from '../data'
 import type { Vaga } from '../data/types'
@@ -15,7 +16,7 @@ export function useVagas() {
   const carregando = ref(!!supabase)
   onMounted(async () => {
     if (!supabase) return
-    const hoje = new Date().toISOString().slice(0, 10)
+    const hoje = hojeSP()
     const { data, error } = await supabase.from('vagas').select('*').or(`validade.is.null,validade.gte.${hoje}`).order('criado_em', { ascending: false })
     if (!error && data) vagas.value = (data as LinhaVaga[]).map(daLinha)
     carregando.value = false

@@ -13,7 +13,7 @@ const grupos = computed(() => {
 
 <template>
   <div class="mx-auto max-w-[900px] px-5 py-8">
-    <SecaoTitulo titulo="Links úteis" />
+    <SecaoTitulo h1 titulo="Links úteis" />
     <section v-for="[categoria, links] in grupos" :key="categoria" class="mb-6" :aria-label="categoria">
       <h2 class="mb-2 font-titulo text-lg font-bold text-primaria">{{ categoria }}</h2>
       <ul class="space-y-2">

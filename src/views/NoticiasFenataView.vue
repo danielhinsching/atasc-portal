@@ -11,7 +11,7 @@ const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('pt-
 
 <template>
   <div class="mx-auto max-w-[1200px] px-5 py-8">
-    <SecaoTitulo titulo="Notícias da FENATA" />
+    <SecaoTitulo h1 titulo="Notícias da FENATA" />
     <p class="mb-5 text-sm text-suave">Notícias publicadas pela Federação Nacional dos Técnicos Agrícolas. Os textos completos ficam no site da FENATA.</p>
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       <li v-for="n in lista" :key="n.slug" class="overflow-hidden rounded-card bg-white shadow-card">

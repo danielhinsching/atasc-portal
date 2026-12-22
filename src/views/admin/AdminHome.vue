@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { hojeSP } from '../../lib/data'
 import { onMounted, ref } from 'vue'
 import { cliente } from '../../lib/supabase'
 
 const cont = ref({ filiacoes: 0, rascunhos: 0, vagas: 0, vencidas: 0 })
 onMounted(async () => {
   const c = cliente()
-  const hoje = new Date().toISOString().slice(0, 10)
+  const hoje = hojeSP()
   const q = (t: string) => c.from(t).select('id', { count: 'exact', head: true })
   const [f, v, vv, ...rasc] = await Promise.all([
     q('filiacoes').eq('etapa', 'chegou'), q('vagas').eq('publicado', true), q('vagas').eq('publicado', true).lt('validade', hoje),

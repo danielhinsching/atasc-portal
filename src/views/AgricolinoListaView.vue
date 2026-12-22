@@ -15,7 +15,7 @@ const porAno = computed(() => {
 
 <template>
   <div class="mx-auto max-w-[1200px] px-5 py-8">
-    <SecaoTitulo titulo="Agricolino" />
+    <SecaoTitulo h1 titulo="Agricolino" />
     <EstadoVazio v-if="!edicoes.length" mensagem="Nenhuma edição publicada." />
     <section v-for="[ano, lista] in porAno" :key="ano" class="mb-8" :aria-label="`Edições de ${ano}`">
       <h2 class="mb-3 font-titulo text-lg font-bold text-primaria">{{ ano }}</h2>

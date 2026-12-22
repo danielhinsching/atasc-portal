@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Sitemap: https://atasc.vercel.app/sitemap.xml

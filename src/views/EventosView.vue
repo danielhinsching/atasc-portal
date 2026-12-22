@@ -16,7 +16,7 @@ const anteriores = computed(() => listarEventos().filter((e) => !futuros.value.i
 <template>
   <div class="mx-auto max-w-[1200px] space-y-10 px-5 py-8">
     <section>
-      <SecaoTitulo titulo="Agenda" />
+      <SecaoTitulo h1 titulo="Agenda" />
       <AgendaGoogle :calendario-id="site.agendaGoogleId || undefined" />
       <p v-if="site.agendaDeTeste" class="mt-2 text-xs text-suave">Agenda de teste (feriados do Brasil). A agenda oficial da ATASC entra quando for liberada.</p>
     </section>

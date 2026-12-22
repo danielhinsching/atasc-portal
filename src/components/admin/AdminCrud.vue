@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hojeSP } from '../../lib/data'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import type { Campo, Modulo } from '../../admin/modulos'
 import { enviarArquivo, validarArquivo } from '../../lib/storage'
@@ -45,7 +46,7 @@ function limpar() {
 function abrirNovo(inicial: Record<string, string> = {}, arqs: Record<string, File> = {}) {
   limpar(); aviso.value = ''
   for (const c of props.modulo.campos) valores[c.chave] = c.tipo === 'select' ? c.opcoes![0].valor : ''
-  if (props.modulo.campos.some((c) => c.chave === 'data_publicacao')) valores.data_publicacao = new Date().toISOString().slice(0, 10)
+  if (props.modulo.campos.some((c) => c.chave === 'data_publicacao')) valores.data_publicacao = hojeSP()
   Object.assign(valores, inicial)
   Object.assign(arquivos, arqs)
   editando.value = null; novo.value = true
@@ -113,7 +114,7 @@ function previa(c: Campo): string {
   return previas.get(f)!
 }
 const fmt = (k: string, v: unknown) => (v == null || v === '' ? '—' : /^data|validade/.test(k) ? formatarData(String(v)) : String(v))
-const vencida = (l: Linha) => typeof l.validade === 'string' && l.validade < new Date().toISOString().slice(0, 10)
+const vencida = (l: Linha) => typeof l.validade === 'string' && l.validade < hojeSP()
 </script>
 
 <template>

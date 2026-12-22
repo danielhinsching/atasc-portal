@@ -4,5 +4,5 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--font-corpo); line-height: 1.6; }
 h1, h2, h3, h4 { font-family: var(--font-titulo); line-height: 1.2; }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #0b3d24; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

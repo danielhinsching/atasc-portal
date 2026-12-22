@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { cliente } from '../../lib/supabase'
+import { useAuth } from '../../stores/auth'
+
+const auth = useAuth()
 
 interface P { user_id: string; nome: string; email: string; papel: string; ativo: boolean }
 interface C { email: string; papel: string }
@@ -20,10 +23,11 @@ onMounted(carregar)
 async function convidar() {
   erro.value = ''
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { erro.value = 'Informe um e-mail válido.'; return }
-  const { error } = await cliente().from('convites').upsert({ email: email.value.trim().toLowerCase(), papel: papel.value })
+  const { error } = await cliente().rpc('convidar_usuario', { p_email: email.value.trim().toLowerCase(), p_papel: papel.value })
   if (error) erro.value = error.message; else { email.value = ''; await carregar() }
 }
 async function alternar(u: P) {
+  if (u.ativo && u.email.toLowerCase() === auth.perfil?.email?.toLowerCase()) { erro.value = 'Você não pode desativar o próprio acesso.'; return }
   const { error } = await cliente().from('perfis').update({ ativo: !u.ativo }).eq('user_id', u.user_id)
   if (error) erro.value = error.message.includes('Limite') ? 'Limite de 5 usuários ativos atingido.' : error.message; else await carregar()
 }
